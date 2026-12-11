@@ -1,0 +1,1803 @@
+{
+ "codigo": "CL-VE-02",
+ "titulo": "Catálogo MENSURA de defeitos de vistoria de entrega",
+ "revisao": "Rev. 00 · minuta técnica, sujeita à validação do responsável técnico",
+ "captura": {
+  "R360": "Robô · câmera 360°",
+  "RSEN": "Robô · sensor embarcado",
+  "TEC": "Técnico em campo",
+  "DOC": "Conferência documental"
+ },
+ "prioridade": {
+  "P1": "Risco à segurança, à saúde ou de dano progressivo: corrigir antes da entrega das chaves.",
+  "P2": "Compromete uso, desempenho ou estanqueidade: corrigir antes da entrega ou no prazo registrado em ata.",
+  "P3": "Estético ou ajuste fino: corrigir no prazo registrado em ata."
+ },
+ "sistemas": {
+  "S1": "Pisos, rodapés e soleiras",
+  "S2": "Paredes, teto e pintura",
+  "S3": "Esquadrias, portas, vidros e guarda-corpo",
+  "S4": "Hidrossanitário, louças e bancadas",
+  "S5": "Elétrica",
+  "S6": "Áreas molhadas e impermeabilização",
+  "S7": "Memorial, medidas e entrega"
+ },
+ "cobertura": {
+  "total": 52,
+  "principal": {
+   "R360": 30,
+   "RSEN": 1,
+   "TEC": 19,
+   "DOC": 2
+  },
+  "robo_sozinho": 16,
+  "robo_triagem": 21,
+  "so_humano": 15
+ },
+ "defeitos": [
+  {
+   "id": "D01",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-01"
+   ],
+   "titulo": "Peça cerâmica com som cavo",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Junto a ralos e soleiras",
+    "Cantos e encontro com rodapé",
+    "Meio de ambientes amplos"
+   ],
+   "conforme": "Som uniforme e maciço em todas as peças.",
+   "nao_conforme": "Peça com som oco, indicando falha de aderência da argamassa.",
+   "gatilhos": {
+    "P1": "Peça oca solta, trincada ou com ressalto em área de circulação.",
+    "P2": "Várias peças ocas no mesmo ambiente.",
+    "P3": "Peça oca isolada, fora de circulação."
+   },
+   "como_testar": [
+    "Percutir peça a peça com objeto rígido não metálico",
+    "Marcar as peças ocas e lançar no croqui"
+   ],
+   "instrumento": "Martelo de borracha ou bastão de madeira; fita crepe",
+   "frase_laudo": "Identificado som cavo em [n] peça(s) do piso de [ambiente], conforme croqui. Recomenda-se remoção e reassentamento das peças afetadas.",
+   "erro_comum": "Percutir só o centro do ambiente e pular cantos, soleiras e entorno de ralos.",
+   "normas": [
+    "ABNT NBR 13753"
+   ]
+  },
+  {
+   "id": "D02",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-01"
+   ],
+   "titulo": "Peça trincada, lascada ou quebrada",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Soleiras de porta",
+    "Quinas e recortes junto a ralos e tubos",
+    "Trajeto de entrada de materiais"
+   ],
+   "conforme": "Peças íntegras, sem trinca ou lasca.",
+   "nao_conforme": "Trinca, lascamento de borda ou peça quebrada.",
+   "gatilhos": {
+    "P1": "Peça quebrada com aresta cortante ou solta.",
+    "P2": "Trinca atravessando a peça.",
+    "P3": "Lasca pequena em borda ou recorte."
+   },
+   "como_testar": [
+    "Varredura visual com luz rasante",
+    "Confirmar de perto as trincas apontadas no vídeo"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatada(s) [n] peça(s) [trincada(s)/lascada(s)] no piso de [ambiente], conforme croqui. Recomenda-se substituição das peças.",
+   "erro_comum": "Confundir sujeira na junta com trinca na peça.",
+   "normas": [
+    "ABNT NBR 13753"
+   ]
+  },
+  {
+   "id": "D03",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-02"
+   ],
+   "titulo": "Ressalto entre peças ou desnível do piso",
+   "captura": [
+    "TEC",
+    "R360"
+   ],
+   "onde_olhar": [
+    "Encontro entre peças grandes",
+    "Transição entre ambientes",
+    "Entorno de ralos"
+   ],
+   "conforme": "Superfície contínua, sem degraus perceptíveis entre peças.",
+   "nao_conforme": "Borda de peça acima da vizinha ou desnível perceptível.",
+   "gatilhos": {
+    "P1": "Ressalto que causa tropeço em circulação.",
+    "P2": "Ressaltos repetidos no ambiente.",
+    "P3": "Ressalto pontual fora de circulação."
+   },
+   "como_testar": [
+    "Passar régua e calibrador de folga nas juntas",
+    "Usar luz rasante para localizar e régua para confirmar"
+   ],
+   "instrumento": "Régua de alumínio, calibrador de folga, lanterna",
+   "frase_laudo": "Constatado ressalto entre peças no piso de [ambiente], em [n] pontos marcados no croqui. Recomenda-se correção do assentamento.",
+   "erro_comum": "Confiar só no vídeo: o ressalto de milímetros não aparece na câmera nem no LiDAR do robô.",
+   "normas": [
+    "ABNT NBR 13753",
+    "ABNT NBR 15575-3"
+   ]
+  },
+  {
+   "id": "D04",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-03"
+   ],
+   "titulo": "Rejunte com falha, fissura ou cor desigual",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Juntas junto a ralos",
+    "Encontro piso-parede",
+    "Juntas de movimentação"
+   ],
+   "conforme": "Rejunte contínuo, sem vazios, com cor uniforme.",
+   "nao_conforme": "Rejunte faltando, fissurado, esfarelando ou com manchas de cor.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Falha de rejunte em área molhada.",
+    "P3": "Variação de cor ou falha pontual em área seca."
+   },
+   "como_testar": [
+    "Varredura visual das juntas",
+    "Raspar levemente com a unha os pontos suspeitos"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatadas falhas de rejunte no piso de [ambiente], em [local]. Recomenda-se refazer o rejuntamento no trecho.",
+   "erro_comum": "Ignorar as juntas de movimentação e os encontros com a parede.",
+   "normas": [
+    "ABNT NBR 13753"
+   ]
+  },
+  {
+   "id": "D05",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-04"
+   ],
+   "titulo": "Diferença de tonalidade entre peças",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Visão geral do ambiente com luz natural",
+    "Peças de recorte e reposição",
+    "Transição entre lotes"
+   ],
+   "conforme": "Tonalidade uniforme no ambiente.",
+   "nao_conforme": "Peça ou faixa de peças com tom visivelmente diferente.",
+   "gatilhos": {
+    "P1": null,
+    "P2": null,
+    "P3": "Diferença de tom perceptível a olho nu."
+   },
+   "como_testar": [
+    "Observar o piso de pé, com luz natural, de mais de um ângulo"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatada diferença de tonalidade em [n] peça(s) do piso de [ambiente]. Recomenda-se substituição por peças do mesmo lote.",
+   "erro_comum": "Avaliar com luz de obra ou lanterna, que distorce o tom.",
+   "normas": [
+    "Especificação do fabricante e memorial descritivo"
+   ]
+  },
+  {
+   "id": "D06",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-02"
+   ],
+   "titulo": "Caimento insuficiente ou invertido",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Box e área de banho",
+    "Área de serviço",
+    "Varanda e terraço"
+   ],
+   "conforme": "Água escoa para o ralo sem formar poça.",
+   "nao_conforme": "Água empoça ou corre para o lado contrário ao ralo.",
+   "gatilhos": {
+    "P1": "Água escoa para o ambiente seco ou para a porta.",
+    "P2": "Formação de poça persistente.",
+    "P3": "Poça rasa que seca em pouco tempo."
+   },
+   "como_testar": [
+    "Lançar água em volume controlado",
+    "Observar o escoamento por alguns minutos",
+    "Medir o caimento com nível nos pontos de poça"
+   ],
+   "instrumento": "Balde, nível de bolha",
+   "frase_laudo": "Constatado acúmulo de água no piso de [ambiente], em [local], sem escoamento para o ralo. Recomenda-se correção do caimento.",
+   "erro_comum": "Testar só o box e esquecer varanda e área de serviço.",
+   "normas": [
+    "ABNT NBR 15575-3",
+    "Projeto executivo"
+   ]
+  },
+  {
+   "id": "D07",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-01"
+   ],
+   "titulo": "Piso laminado ou vinílico com junta aberta ou estufamento",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Encontro com portas e soleiras",
+    "Perto de janelas e áreas úmidas",
+    "Rodapés"
+   ],
+   "conforme": "Réguas alinhadas, sem frestas nem ondulação.",
+   "nao_conforme": "Fresta entre réguas, borda levantada, estufamento ou rangido.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Estufamento ou régua solta.",
+    "P3": "Fresta pontual ou rangido isolado."
+   },
+   "como_testar": [
+    "Varredura visual com luz rasante",
+    "Caminhar sobre o piso e ouvir rangidos"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatado(a) [fresta/estufamento] no piso de [ambiente], em [local]. Recomenda-se revisão da instalação.",
+   "erro_comum": "Não caminhar sobre o piso: o rangido só aparece pisando.",
+   "normas": [
+    "ABNT NBR 14833-2",
+    "Manual do fabricante"
+   ]
+  },
+  {
+   "id": "D08",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-05"
+   ],
+   "titulo": "Resíduo de obra no piso",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Cantos e encontro com rodapé",
+    "Entorno de batentes",
+    "Área de serviço"
+   ],
+   "conforme": "Piso limpo, sem argamassa, tinta ou pó.",
+   "nao_conforme": "Resíduo de argamassa, tinta, gesso ou pó de obra.",
+   "gatilhos": {
+    "P1": null,
+    "P2": null,
+    "P3": "Qualquer resíduo de obra."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Testar se sai com pano úmido antes de apontar como mancha"
+   ],
+   "instrumento": "Pano úmido",
+   "frase_laudo": "Constatado resíduo de [tipo] no piso de [ambiente]. Recomenda-se limpeza final.",
+   "erro_comum": "Apontar como mancha permanente o que é só sujeira.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D09",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "RS-01",
+    "RS-02"
+   ],
+   "titulo": "Rodapé solto, desalinhado ou com emenda aparente",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Cantos internos e externos",
+    "Encontro com batentes",
+    "Trechos longos de parede"
+   ],
+   "conforme": "Rodapé contínuo, fixo e alinhado.",
+   "nao_conforme": "Peça solta, emenda aparente, desalinhamento ou falha de acabamento.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Rodapé solto.",
+    "P3": "Emenda aparente ou pequeno desalinhamento."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Pressionar levemente para checar fixação"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado rodapé [solto/desalinhado] em [ambiente], [local]. Recomenda-se refixação ou substituição.",
+   "erro_comum": "Olhar só os trechos visíveis e esquecer atrás das portas.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D10",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "RS-03"
+   ],
+   "titulo": "Soleira ou baguete ausente, solta ou desnivelada",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Portas de banheiro e varanda",
+    "Box",
+    "Transição entre pisos diferentes"
+   ],
+   "conforme": "Soleira presente, firme, sem quina viva solta.",
+   "nao_conforme": "Soleira faltando, solta, trincada ou com degrau indevido.",
+   "gatilhos": {
+    "P1": "Soleira solta ou com degrau que causa tropeço.",
+    "P2": "Soleira trincada ou mal assentada.",
+    "P3": "Acabamento de borda irregular."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Pressionar e percutir a peça"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatada soleira [ausente/solta/trincada] em [local]. Recomenda-se [instalação/reassentamento/substituição].",
+   "erro_comum": "Não conferir o desnível exigido entre área molhada e área seca.",
+   "normas": [
+    "Memorial descritivo",
+    "Projeto executivo"
+   ]
+  },
+  {
+   "id": "D11",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-01"
+   ],
+   "titulo": "Fissura em parede",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Cantos de portas e janelas",
+    "Encontro entre parede e estrutura (viga e pilar)",
+    "Paredes longas sem junta"
+   ],
+   "conforme": "Parede sem fissuras visíveis.",
+   "nao_conforme": "Fissura ou trinca no revestimento ou na alvenaria.",
+   "gatilhos": {
+    "P1": "Trinca com abertura progressiva, desnível entre bordas ou associada a umidade.",
+    "P2": "Fissuras múltiplas ou em área molhada.",
+    "P3": "Fissura capilar isolada em área seca."
+   },
+   "como_testar": [
+    "Varredura visual com luz rasante",
+    "Medir a abertura das fissuras apontadas",
+    "Registrar posição e extensão"
+   ],
+   "instrumento": "Fissurômetro, lanterna, trena",
+   "frase_laudo": "Constatada fissura de [extensão] e abertura de [mm] em [ambiente], [local]. Recomenda-se tratamento e monitoramento.",
+   "erro_comum": "Confiar no vídeo para fissura capilar: abaixo da resolução da câmera ela some.",
+   "normas": [
+    "ABNT NBR 15575-4",
+    "ABNT NBR 13749"
+   ]
+  },
+  {
+   "id": "D12",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-01"
+   ],
+   "titulo": "Dano mecânico na parede",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Quinas vivas",
+    "Atrás de portas",
+    "Trajeto de entrada de materiais"
+   ],
+   "conforme": "Superfície íntegra.",
+   "nao_conforme": "Amassado, furo, quina quebrada ou arranhão profundo.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Furo ou quina quebrada.",
+    "P3": "Arranhão ou amassado pequeno."
+   },
+   "como_testar": [
+    "Varredura visual"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatado(a) [furo/quina quebrada/amassado] em [ambiente], [local]. Recomenda-se reparo e repintura.",
+   "erro_comum": "Esquecer as quinas atrás das portas abertas.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D13",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-02"
+   ],
+   "titulo": "Pintura com mancha, escorrimento ou falha de cobertura",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Paredes com luz rasante da janela",
+    "Recortes junto a tomadas e batentes",
+    "Teto próximo às luminárias"
+   ],
+   "conforme": "Pintura uniforme, sem marcas.",
+   "nao_conforme": "Mancha, escorrimento, retoque aparente, transparência ou respingo.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Falha de cobertura em área extensa.",
+    "P3": "Retoque aparente ou mancha localizada."
+   },
+   "como_testar": [
+    "Observar com luz rasante e de mais de um ângulo"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatada falha de pintura ([tipo]) em [ambiente], [local]. Recomenda-se repintura do pano inteiro.",
+   "erro_comum": "Pedir retoque pontual, que deixa a parede manchada: o correto é o pano inteiro.",
+   "normas": [
+    "ABNT NBR 13245"
+   ]
+  },
+  {
+   "id": "D14",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-02",
+    "TT-01"
+   ],
+   "titulo": "Umidade, bolor ou eflorescência",
+   "captura": [
+    "R360",
+    "RSEN",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Rodapé de paredes de área molhada",
+    "Teto sob área molhada do andar de cima",
+    "Fachada e entorno de janelas"
+   ],
+   "conforme": "Paredes e teto secos, sem manchas.",
+   "nao_conforme": "Mancha de umidade, bolor, bolha na pintura ou depósito branco (eflorescência).",
+   "gatilhos": {
+    "P1": "Umidade ativa com origem desconhecida ou junto a instalação elétrica.",
+    "P2": "Mancha de umidade seca ou recorrente.",
+    "P3": "Eflorescência superficial isolada."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Confirmar com medidor de umidade ou câmera térmica",
+    "Investigar a origem (hidráulica, impermeabilização ou fachada)"
+   ],
+   "instrumento": "Medidor de umidade, câmera térmica",
+   "frase_laudo": "Constatada mancha de umidade em [ambiente], [local], com origem provável em [hidráulica/impermeabilização/fachada]. Recomenda-se investigação e correção da causa antes do reparo.",
+   "erro_comum": "Repintar a mancha sem corrigir a origem da água.",
+   "normas": [
+    "ABNT NBR 15575-4",
+    "ABNT NBR 9575"
+   ]
+  },
+  {
+   "id": "D15",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-04"
+   ],
+   "titulo": "Parede fora de prumo ou de esquadro",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Cantos de ambientes",
+    "Vãos de portas e janelas",
+    "Paredes que recebem armário planejado"
+   ],
+   "conforme": "Parede dentro da tolerância de prumo e esquadro.",
+   "nao_conforme": "Desvio de prumo ou esquadro acima da tolerância.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Desvio que impede a instalação de armários ou bancadas.",
+    "P3": "Desvio pequeno, só perceptível com instrumento."
+   },
+   "como_testar": [
+    "Medir prumo em mais de um ponto da parede",
+    "Medir esquadro nos cantos",
+    "Comparar com a tolerância da norma"
+   ],
+   "instrumento": "Prumo ou nível a laser, esquadro, trena",
+   "frase_laudo": "Constatado desvio de [prumo/esquadro] de [mm] na parede [local] de [ambiente]. Recomenda-se avaliação de correção.",
+   "erro_comum": "Medir com o LiDAR do robô: a precisão de centímetros não serve para tolerância em milímetros.",
+   "normas": [
+    "ABNT NBR 13749"
+   ]
+  },
+  {
+   "id": "D16",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-04"
+   ],
+   "titulo": "Parede com ondulação (falta de planeza)",
+   "captura": [
+    "TEC",
+    "R360"
+   ],
+   "onde_olhar": [
+    "Paredes iluminadas por luz rasante",
+    "Paredes que recebem revestimento",
+    "Encontro com teto"
+   ],
+   "conforme": "Superfície plana, sem ondulações perceptíveis.",
+   "nao_conforme": "Ondulação ou barriga acima da tolerância.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Ondulação evidente que compromete acabamento.",
+    "P3": "Ondulação pequena, perceptível só com luz rasante."
+   },
+   "como_testar": [
+    "Localizar com luz rasante",
+    "Confirmar com régua de 2 m e calibrador"
+   ],
+   "instrumento": "Régua de 2 m, calibrador, lanterna",
+   "frase_laudo": "Constatada falta de planeza na parede [local] de [ambiente], com desvio de [mm] sob régua de 2 m. Recomenda-se correção.",
+   "erro_comum": "Julgar planeza só pela foto.",
+   "normas": [
+    "ABNT NBR 13749"
+   ]
+  },
+  {
+   "id": "D17",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "TT-01"
+   ],
+   "titulo": "Fissura ou mancha no teto",
+   "captura": [
+    "R360",
+    "RSEN"
+   ],
+   "onde_olhar": [
+    "Encontro entre teto e parede",
+    "Centro de lajes e forros amplos",
+    "Entorno de alçapões e luminárias"
+   ],
+   "conforme": "Teto sem fissuras nem manchas.",
+   "nao_conforme": "Fissura, junta de forro aparente ou mancha.",
+   "gatilhos": {
+    "P1": "Fissura com sinal de umidade ativa ou destacamento de forro.",
+    "P2": "Fissuras múltiplas ou mancha de umidade.",
+    "P3": "Fissura capilar ou junta aparente isolada."
+   },
+   "como_testar": [
+    "Varredura visual do teto, ambiente por ambiente",
+    "Confirmar umidade com medidor ou câmera térmica"
+   ],
+   "instrumento": "Lanterna, medidor de umidade",
+   "frase_laudo": "Constatada [fissura/mancha] no teto de [ambiente], [local]. Recomenda-se [tratamento/investigação da origem].",
+   "erro_comum": "Esquecer de olhar para cima: o teto é o item mais pulado na vistoria.",
+   "normas": [
+    "ABNT NBR 15575-2",
+    "ABNT NBR 15575-5"
+   ]
+  },
+  {
+   "id": "D18",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "TT-02"
+   ],
+   "titulo": "Arremate de teto, sanca ou alçapão com falha",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Alçapões de inspeção",
+    "Sancas e tabicas",
+    "Encontro com esquadrias"
+   ],
+   "conforme": "Arremates contínuos e alçapão ajustado.",
+   "nao_conforme": "Alçapão desalinhado, sanca com fissura ou tabica faltando.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Alçapão solto ou que não fecha.",
+    "P3": "Arremate irregular."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Abrir e fechar o alçapão"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatada falha de arremate em [local] de [ambiente]. Recomenda-se ajuste.",
+   "erro_comum": "Não abrir o alçapão para conferir o fechamento.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D19",
+   "sistema": "S2",
+   "itens_cl_ve_01": [
+    "PV-03"
+   ],
+   "titulo": "Revestimento de parede oco, trincado ou com recorte malfeito",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Recortes de tomadas e registros",
+    "Encontro com bancada e box",
+    "Peças próximas ao piso"
+   ],
+   "conforme": "Peças íntegras, aderidas e com recortes precisos.",
+   "nao_conforme": "Peça oca, trincada ou recorte com lasca ou folga.",
+   "gatilhos": {
+    "P1": "Peça oca com risco de queda.",
+    "P2": "Peça trincada ou várias ocas.",
+    "P3": "Recorte irregular."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Percutir as peças com objeto rígido não metálico"
+   ],
+   "instrumento": "Martelo de borracha",
+   "frase_laudo": "Constatado(a) [peça oca/trinca/recorte irregular] no revestimento de [ambiente], [local]. Recomenda-se substituição.",
+   "erro_comum": "Percutir só a altura dos olhos e pular as peças de baixo.",
+   "normas": [
+    "ABNT NBR 13754"
+   ]
+  },
+  {
+   "id": "D20",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "EV-01"
+   ],
+   "titulo": "Perfil de esquadria riscado, amassado ou sujo",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Trilhos e perfis inferiores",
+    "Cantos de folhas",
+    "Lado externo do caixilho"
+   ],
+   "conforme": "Perfis íntegros e limpos.",
+   "nao_conforme": "Risco, amassado, mancha de argamassa ou de tinta.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Perfil amassado que afeta o funcionamento.",
+    "P3": "Risco ou sujeira."
+   },
+   "como_testar": [
+    "Varredura visual dos dois lados da esquadria"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatado(a) [risco/amassado/sujeira] no perfil da esquadria de [ambiente]. Recomenda-se [limpeza/substituição].",
+   "erro_comum": "Conferir só o lado interno.",
+   "normas": [
+    "ABNT NBR 10821-2"
+   ]
+  },
+  {
+   "id": "D21",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "EV-02"
+   ],
+   "titulo": "Vidro trincado, riscado ou com etiqueta",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Cantos do vidro",
+    "Folhas de correr",
+    "Box de banheiro"
+   ],
+   "conforme": "Vidro íntegro, sem riscos nem resíduos.",
+   "nao_conforme": "Trinca, risco, lasca de borda ou etiqueta e cola remanescentes.",
+   "gatilhos": {
+    "P1": "Vidro trincado.",
+    "P2": "Risco que afeta a visibilidade.",
+    "P3": "Etiqueta ou resíduo de cola."
+   },
+   "como_testar": [
+    "Varredura visual contra a luz, dos dois lados"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatado(a) [trinca/risco] no vidro de [esquadria/box] de [ambiente]. Recomenda-se substituição.",
+   "erro_comum": "Olhar o vidro só de frente: o risco aparece contra a luz.",
+   "normas": [
+    "ABNT NBR 7199"
+   ]
+  },
+  {
+   "id": "D22",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "EV-03"
+   ],
+   "titulo": "Infiltração pela esquadria",
+   "captura": [
+    "TEC",
+    "RSEN"
+   ],
+   "onde_olhar": [
+    "Cantos inferiores do caixilho",
+    "Encontro do contramarco com a parede",
+    "Trilho e dreno"
+   ],
+   "conforme": "Sem passagem de água para o interior.",
+   "nao_conforme": "Entrada de água pelo caixilho, pelo contramarco ou pelo trilho.",
+   "gatilhos": {
+    "P1": "Água atinge piso de madeira, laminado ou instalação elétrica.",
+    "P2": "Infiltração com chuva ou no teste.",
+    "P3": "Dreno obstruído, sem infiltração."
+   },
+   "como_testar": [
+    "Conferir se os drenos estão desobstruídos",
+    "Jogar água com mangueira em vazão moderada",
+    "Observar o lado interno"
+   ],
+   "instrumento": "Mangueira, lanterna",
+   "frase_laudo": "Constatada infiltração na esquadria de [ambiente], em [local], durante teste com água. Recomenda-se revisão da vedação e dos drenos.",
+   "erro_comum": "Testar com jato forte direto na borracha, o que reprova esquadria boa.",
+   "normas": [
+    "ABNT NBR 10821-2"
+   ]
+  },
+  {
+   "id": "D23",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "EV-03"
+   ],
+   "titulo": "Janela ou porta de correr com funcionamento ruim",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Trilhos",
+    "Fechos e travas",
+    "Roldanas"
+   ],
+   "conforme": "Abre e fecha suave, trava sem esforço.",
+   "nao_conforme": "Folha emperra, raspa, sai do trilho ou não trava.",
+   "gatilhos": {
+    "P1": "Folha sai do trilho ou não trava em pavimento alto.",
+    "P2": "Folha emperra ou trava com esforço.",
+    "P3": "Ruído ou pequeno atrito."
+   },
+   "como_testar": [
+    "Abrir e fechar cada folha até o fim",
+    "Acionar todas as travas e fechos"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado funcionamento inadequado na [janela/porta de correr] de [ambiente]: [descrição]. Recomenda-se regulagem.",
+   "erro_comum": "Testar só uma folha quando a esquadria tem duas.",
+   "normas": [
+    "ABNT NBR 10821-2"
+   ]
+  },
+  {
+   "id": "D24",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "EV-04"
+   ],
+   "titulo": "Peitoril trincado, sem caimento ou sem pingadeira",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Face superior do peitoril",
+    "Encontro com o caixilho",
+    "Borda externa (pingadeira)"
+   ],
+   "conforme": "Peitoril íntegro, com caimento para fora e pingadeira.",
+   "nao_conforme": "Trinca, caimento para dentro ou ausência de pingadeira.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Caimento para dentro ou peitoril sem pingadeira.",
+    "P3": "Trinca superficial."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Lançar pouca água e ver para onde escorre"
+   ],
+   "instrumento": "Copo de água",
+   "frase_laudo": "Constatado(a) [trinca/caimento invertido/ausência de pingadeira] no peitoril de [ambiente]. Recomenda-se correção.",
+   "erro_comum": "Não olhar a borda externa, onde fica a pingadeira.",
+   "normas": [
+    "ABNT NBR 15575-4"
+   ]
+  },
+  {
+   "id": "D25",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "PT-01"
+   ],
+   "titulo": "Porta com dano, empeno ou falha de pintura",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Bordas inferior e superior da folha",
+    "Entorno da fechadura",
+    "Faces da folha"
+   ],
+   "conforme": "Folha íntegra, plana e com acabamento uniforme.",
+   "nao_conforme": "Amassado, lascado, empeno ou falha de pintura e laminado.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Empeno que impede o fechamento.",
+    "P3": "Dano superficial ou falha de acabamento."
+   },
+   "como_testar": [
+    "Varredura visual das duas faces",
+    "Fechar a porta e verificar o encosto no batente"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado(a) [dano/empeno] na porta de [ambiente]. Recomenda-se [reparo/substituição].",
+   "erro_comum": "Não olhar a borda superior da folha.",
+   "normas": [
+    "ABNT NBR 15930-2"
+   ]
+  },
+  {
+   "id": "D26",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "PT-02"
+   ],
+   "titulo": "Batente ou guarnição com fresta, fita ou falha de arremate",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Encontro da guarnição com a parede",
+    "Encontro do batente com o piso",
+    "Faces do batente"
+   ],
+   "conforme": "Guarnição contínua, sem fresta, sem fita de proteção.",
+   "nao_conforme": "Fresta, guarnição solta, fita de proteção ou falha de arremate.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Guarnição solta.",
+    "P3": "Fita de proteção ou fresta pequena."
+   },
+   "como_testar": [
+    "Varredura visual dos dois lados do vão"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado(a) [fita de proteção/fresta/guarnição solta] no batente de [ambiente]. Recomenda-se [remoção/arremate].",
+   "erro_comum": "Conferir só o lado de dentro do ambiente.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D27",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "PT-03"
+   ],
+   "titulo": "Fechadura, dobradiça ou fechamento da porta com defeito",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Fechadura e lingueta",
+    "Dobradiças",
+    "Folga entre folha e batente"
+   ],
+   "conforme": "Abre, fecha e tranca sem esforço; não raspa no piso nem no batente.",
+   "nao_conforme": "Raspa, não tranca, a chave falha ou a dobradiça está solta.",
+   "gatilhos": {
+    "P1": "Porta de entrada que não tranca.",
+    "P2": "Porta interna que não fecha ou raspa.",
+    "P3": "Ruído ou pequeno ajuste."
+   },
+   "como_testar": [
+    "Abrir, fechar e trancar cada porta",
+    "Testar todas as chaves entregues"
+   ],
+   "instrumento": "Chaves da unidade",
+   "frase_laudo": "Constatado defeito de [fechadura/dobradiça/fechamento] na porta de [ambiente]. Recomenda-se regulagem ou substituição.",
+   "erro_comum": "Não testar as chaves de todas as portas.",
+   "normas": [
+    "ABNT NBR 15930-2",
+    "ABNT NBR 14913"
+   ]
+  },
+  {
+   "id": "D28",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "GC-01"
+   ],
+   "titulo": "Guarda-corpo abaixo da altura mínima ou com folga",
+   "captura": [
+    "TEC",
+    "R360"
+   ],
+   "onde_olhar": [
+    "Altura junto a muretas e degraus",
+    "Fixações na base",
+    "Vãos entre montantes"
+   ],
+   "conforme": "Altura e vãos conforme norma, sem folga ao esforço.",
+   "nao_conforme": "Altura abaixo da mínima, vão excessivo ou folga na fixação.",
+   "gatilhos": {
+    "P1": "Qualquer não conformidade de altura, vão ou fixação.",
+    "P2": null,
+    "P3": null
+   },
+   "como_testar": [
+    "Medir a altura a partir do piso acabado e de qualquer apoio de pé",
+    "Medir os vãos",
+    "Aplicar esforço manual moderado"
+   ],
+   "instrumento": "Trena",
+   "frase_laudo": "Constatado(a) [altura inferior à mínima/vão excessivo/folga na fixação] no guarda-corpo de [ambiente]. Recomenda-se correção antes da ocupação.",
+   "erro_comum": "Medir a altura a partir do piso sem considerar a mureta, que vira degrau para criança.",
+   "normas": [
+    "ABNT NBR 14718"
+   ]
+  },
+  {
+   "id": "D29",
+   "sistema": "S3",
+   "itens_cl_ve_01": [
+    "GC-02"
+   ],
+   "titulo": "Guarda-corpo com corrosão, pintura falha ou vidro danificado",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Base dos montantes",
+    "Soldas e parafusos",
+    "Vidros e fixações"
+   ],
+   "conforme": "Sem corrosão, pintura íntegra, vidros íntegros.",
+   "nao_conforme": "Ponto de ferrugem, pintura descascada ou vidro com lasca.",
+   "gatilhos": {
+    "P1": "Vidro trincado.",
+    "P2": "Corrosão em fixação.",
+    "P3": "Falha de pintura."
+   },
+   "como_testar": [
+    "Varredura visual de perto"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatado(a) [corrosão/falha de pintura/vidro danificado] no guarda-corpo de [ambiente]. Recomenda-se reparo.",
+   "erro_comum": "Olhar só o corrimão e não a base dos montantes.",
+   "normas": [
+    "ABNT NBR 14718"
+   ]
+  },
+  {
+   "id": "D30",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-05"
+   ],
+   "titulo": "Vazamento em registro, flexível, sifão ou conexão",
+   "captura": [
+    "TEC",
+    "RSEN"
+   ],
+   "onde_olhar": [
+    "Sob a cuba e o tanque",
+    "Registros e base da bacia",
+    "Parede do lado oposto aos pontos de água"
+   ],
+   "conforme": "Sem gotejamento nem umidade com o sistema em uso.",
+   "nao_conforme": "Gotejamento, umidade ou mancha surgindo após uso.",
+   "gatilhos": {
+    "P1": "Vazamento ativo em parede ou próximo a instalação elétrica.",
+    "P2": "Gotejamento em conexão aparente.",
+    "P3": "Umidade leve que cessa com aperto."
+   },
+   "como_testar": [
+    "Abrir todos os pontos por alguns minutos",
+    "Conferir sob as louças com lanterna e papel seco",
+    "Verificar o hidrômetro com tudo fechado"
+   ],
+   "instrumento": "Lanterna, papel toalha",
+   "frase_laudo": "Constatado vazamento em [ponto] de [ambiente]. Recomenda-se reparo e verificação de danos ao redor.",
+   "erro_comum": "Olhar só com tudo fechado: muitos vazamentos aparecem com o ponto em uso.",
+   "normas": [
+    "ABNT NBR 5626"
+   ]
+  },
+  {
+   "id": "D31",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-05"
+   ],
+   "titulo": "Vazão baixa em ponto de consumo",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Chuveiro",
+    "Torneiras",
+    "Ponto de máquina"
+   ],
+   "conforme": "Vazão compatível com o uso de cada ponto.",
+   "nao_conforme": "Jato fraco ou intermitente.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Ponto praticamente sem vazão.",
+    "P3": "Vazão abaixo do esperado."
+   },
+   "como_testar": [
+    "Abrir cada ponto e observar",
+    "Se houver dúvida, medir o tempo para encher um volume conhecido"
+   ],
+   "instrumento": "Balde graduado, cronômetro",
+   "frase_laudo": "Constatada vazão insuficiente em [ponto] de [ambiente]. Recomenda-se verificação da instalação.",
+   "erro_comum": "Testar com outros pontos abertos sem anotar a condição.",
+   "normas": [
+    "ABNT NBR 5626"
+   ]
+  },
+  {
+   "id": "D32",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-05"
+   ],
+   "titulo": "Água quente ausente ou com quente e fria invertidas",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Chuveiro",
+    "Misturadores",
+    "Aquecedor"
+   ],
+   "conforme": "Água quente nos pontos previstos, do lado correto.",
+   "nao_conforme": "Água fria no ponto de quente ou comandos invertidos.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Água quente ausente em ponto previsto.",
+    "P3": "Comandos invertidos."
+   },
+   "como_testar": [
+    "Acionar cada misturador e registro",
+    "Conferir com o memorial quais pontos têm água quente"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado(a) [ausência de água quente/inversão] em [ponto] de [ambiente]. Recomenda-se correção.",
+   "erro_comum": "Concluir pela falta de gás quando o aquecedor ainda não foi ligado.",
+   "normas": [
+    "ABNT NBR 5626",
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D33",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-01",
+    "HS-05"
+   ],
+   "titulo": "Descarga com defeito ou vazamento na bacia",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Caixa acoplada ou válvula",
+    "Base da bacia",
+    "Ligação com a parede"
+   ],
+   "conforme": "Descarga completa, sem fluxo contínuo e sem vazamento na base.",
+   "nao_conforme": "Água correndo sem parar, descarga fraca ou vazamento na base.",
+   "gatilhos": {
+    "P1": "Vazamento na base com risco de dano ao andar de baixo.",
+    "P2": "Fluxo contínuo para a bacia ou descarga fraca.",
+    "P3": "Ruído ou ajuste de boia."
+   },
+   "como_testar": [
+    "Acionar a descarga mais de uma vez",
+    "Observar a base com papel seco",
+    "Esperar o enchimento e ouvir"
+   ],
+   "instrumento": "Papel toalha",
+   "frase_laudo": "Constatado(a) [vazamento/descarga com defeito] na bacia de [ambiente]. Recomenda-se reparo.",
+   "erro_comum": "Acionar a descarga uma única vez.",
+   "normas": [
+    "ABNT NBR 15097-1"
+   ]
+  },
+  {
+   "id": "D34",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-01"
+   ],
+   "titulo": "Louça solta, trincada ou mal fixada",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Base e fixação da bacia",
+    "Lavatório e coluna",
+    "Tanque"
+   ],
+   "conforme": "Louça íntegra e firme.",
+   "nao_conforme": "Trinca, lasca ou louça que se move.",
+   "gatilhos": {
+    "P1": "Louça trincada ou solta.",
+    "P2": null,
+    "P3": "Lasca superficial."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Aplicar leve esforço lateral"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado(a) [trinca/folga] em [louça] de [ambiente]. Recomenda-se [substituição/refixação].",
+   "erro_comum": "Não checar a fixação da bacia com o pé.",
+   "normas": [
+    "ABNT NBR 15097-1"
+   ]
+  },
+  {
+   "id": "D35",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-04"
+   ],
+   "titulo": "Ralo sem grelha ou obstruído",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Box",
+    "Área de serviço",
+    "Varanda"
+   ],
+   "conforme": "Ralo com grelha e porta-grelha, desobstruído.",
+   "nao_conforme": "Grelha ausente, ralo aberto, obstruído com resíduo.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Ralo obstruído.",
+    "P3": "Grelha ou porta-grelha ausente."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Lançar água e conferir o escoamento"
+   ],
+   "instrumento": "Balde",
+   "frase_laudo": "Constatado ralo [sem grelha/obstruído] em [ambiente]. Recomenda-se [instalação da grelha/desobstrução].",
+   "erro_comum": "Confundir proteção temporária de obra com ausência de grelha.",
+   "normas": [
+    "ABNT NBR 8160"
+   ]
+  },
+  {
+   "id": "D36",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-04",
+    "HS-05"
+   ],
+   "titulo": "Escoamento lento ou retorno de odor",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Ralos",
+    "Pias e lavatórios",
+    "Tanque"
+   ],
+   "conforme": "Escoa rápido, sem gorgolejo e sem cheiro.",
+   "nao_conforme": "Água demora a escoar, gorgoleja ou há cheiro de esgoto.",
+   "gatilhos": {
+    "P1": "Retorno de esgoto.",
+    "P2": "Escoamento lento ou odor.",
+    "P3": "Gorgolejo sem odor."
+   },
+   "como_testar": [
+    "Encher cuba ou tanque e soltar de uma vez",
+    "Lançar água nos ralos e observar"
+   ],
+   "instrumento": "Balde",
+   "frase_laudo": "Constatado(a) [escoamento lento/odor] em [ponto] de [ambiente]. Recomenda-se verificação da instalação de esgoto.",
+   "erro_comum": "Testar com pouco volume de água.",
+   "normas": [
+    "ABNT NBR 8160"
+   ]
+  },
+  {
+   "id": "D37",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "HS-02",
+    "HS-03"
+   ],
+   "titulo": "Metal ausente ou com acabamento danificado",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Torneiras e misturadores",
+    "Canoplas de registros",
+    "Chuveiro e ducha"
+   ],
+   "conforme": "Metais presentes e sem danos.",
+   "nao_conforme": "Metal faltando, canopla solta, risco ou mancha no cromado.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Metal previsto ausente.",
+    "P3": "Risco ou canopla solta."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Conferir com o memorial quais metais são entregues"
+   ],
+   "instrumento": "Memorial descritivo",
+   "frase_laudo": "Constatado(a) [ausência/dano] de [metal] em [ambiente]. Recomenda-se [instalação/substituição].",
+   "erro_comum": "Apontar como falta um item que o memorial não prevê.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D38",
+   "sistema": "S4",
+   "itens_cl_ve_01": [
+    "BL-01",
+    "BL-02"
+   ],
+   "titulo": "Bancada ou cuba trincada, manchada ou mal vedada",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Encontro da bancada com a parede",
+    "Entorno da cuba",
+    "Frontão e saia"
+   ],
+   "conforme": "Pedra íntegra, nivelada e vedada junto à parede.",
+   "nao_conforme": "Trinca, mancha, desnível ou falta de vedação.",
+   "gatilhos": {
+    "P1": "Bancada solta.",
+    "P2": "Trinca ou falta de vedação junto à parede.",
+    "P3": "Mancha ou pequena lasca."
+   },
+   "como_testar": [
+    "Varredura visual",
+    "Nivelar a bancada",
+    "Jogar pouca água no encontro com a parede"
+   ],
+   "instrumento": "Nível de bolha",
+   "frase_laudo": "Constatado(a) [trinca/mancha/falta de vedação] na bancada de [ambiente]. Recomenda-se [reparo/substituição].",
+   "erro_comum": "Não conferir a vedação atrás da cuba.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D39",
+   "sistema": "S5",
+   "itens_cl_ve_01": [
+    "EL-01"
+   ],
+   "titulo": "Tomada ou interruptor sem espelho, solto ou danificado",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Tomadas baixas atrás de portas",
+    "Bancadas",
+    "Área de serviço"
+   ],
+   "conforme": "Todos os pontos com espelho firme e íntegro.",
+   "nao_conforme": "Espelho ausente, solto, trincado ou sujo de tinta.",
+   "gatilhos": {
+    "P1": "Ponto sem espelho com condutores expostos.",
+    "P2": "Espelho solto.",
+    "P3": "Espelho com tinta ou risco."
+   },
+   "como_testar": [
+    "Varredura visual de todos os pontos"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado(a) [ausência/folga/dano] de espelho em [n] ponto(s) de [ambiente]. Recomenda-se [instalação/fixação].",
+   "erro_comum": "Pular os pontos escondidos atrás de portas abertas.",
+   "normas": [
+    "ABNT NBR 5410"
+   ]
+  },
+  {
+   "id": "D40",
+   "sistema": "S5",
+   "itens_cl_ve_01": [
+    "EL-03"
+   ],
+   "titulo": "Tomada sem energia ou com ligação incorreta",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Todas as tomadas",
+    "Tomadas de bancada",
+    "Pontos de chuveiro e máquina"
+   ],
+   "conforme": "Tensão presente, fase, neutro e terra corretos.",
+   "nao_conforme": "Sem tensão, polaridade invertida ou sem aterramento.",
+   "gatilhos": {
+    "P1": "Ligação incorreta ou ausência de aterramento.",
+    "P2": "Tomada sem tensão.",
+    "P3": null
+   },
+   "como_testar": [
+    "Testar cada tomada com testador de tomada",
+    "Conferir a tensão nos pontos de 220 V"
+   ],
+   "instrumento": "Testador de tomada, multímetro",
+   "frase_laudo": "Constatada [ausência de tensão/ligação incorreta] em [n] tomada(s) de [ambiente]. Recomenda-se correção.",
+   "erro_comum": "Testar por amostragem em vez de tomada por tomada.",
+   "normas": [
+    "ABNT NBR 5410",
+    "ABNT NBR 14136"
+   ]
+  },
+  {
+   "id": "D41",
+   "sistema": "S5",
+   "itens_cl_ve_01": [
+    "EL-02",
+    "EL-03"
+   ],
+   "titulo": "Interruptor, ponto de luz ou campainha sem funcionamento",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Interruptores simples e paralelos",
+    "Campainha",
+    "Interfone"
+   ],
+   "conforme": "Todos os comandos acionam o ponto correspondente.",
+   "nao_conforme": "Comando sem efeito, invertido ou intermitente.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Comando sem funcionamento.",
+    "P3": "Comando invertido."
+   },
+   "como_testar": [
+    "Acionar cada interruptor com lâmpada de teste",
+    "Acionar campainha e interfone"
+   ],
+   "instrumento": "Lâmpada de teste com soquete",
+   "frase_laudo": "Constatado [interruptor/ponto/campainha] sem funcionamento em [ambiente]. Recomenda-se correção.",
+   "erro_comum": "Testar sem lâmpada e concluir que o circuito funciona.",
+   "normas": [
+    "ABNT NBR 5410"
+   ]
+  },
+  {
+   "id": "D42",
+   "sistema": "S5",
+   "itens_cl_ve_01": [
+    "EL-04"
+   ],
+   "titulo": "Quadro sem identificação dos circuitos ou sem DR",
+   "captura": [
+    "TEC",
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Etiquetas dos disjuntores",
+    "Dispositivo DR",
+    "Tampa e espelho do quadro"
+   ],
+   "conforme": "Circuitos identificados e DR instalado conforme projeto.",
+   "nao_conforme": "Circuitos sem identificação, DR ausente ou tampa faltando.",
+   "gatilhos": {
+    "P1": "DR ausente onde a norma exige.",
+    "P2": "Circuitos sem identificação.",
+    "P3": "Tampa ou acabamento do quadro com falha."
+   },
+   "como_testar": [
+    "Abrir o quadro e conferir as etiquetas",
+    "Acionar o botão de teste do DR",
+    "Comparar com o diagrama do projeto"
+   ],
+   "instrumento": "Diagrama unifilar do projeto",
+   "frase_laudo": "Constatado(a) [ausência de DR/falta de identificação dos circuitos] no quadro de distribuição. Recomenda-se adequação.",
+   "erro_comum": "Não apertar o botão de teste do DR.",
+   "normas": [
+    "ABNT NBR 5410"
+   ]
+  },
+  {
+   "id": "D43",
+   "sistema": "S5",
+   "itens_cl_ve_01": [
+    "EL-04"
+   ],
+   "titulo": "Disjuntor que desarma ou aquece",
+   "captura": [
+    "TEC",
+    "RSEN"
+   ],
+   "onde_olhar": [
+    "Disjuntores dos circuitos de chuveiro e cozinha",
+    "Barramentos",
+    "Conexões"
+   ],
+   "conforme": "Circuitos suportam a carga de teste sem desarme nem aquecimento.",
+   "nao_conforme": "Desarme sem causa aparente ou aquecimento anormal.",
+   "gatilhos": {
+    "P1": "Aquecimento anormal ou cheiro de queimado.",
+    "P2": "Desarme recorrente.",
+    "P3": null
+   },
+   "como_testar": [
+    "Ligar cargas de teste por circuito",
+    "Verificar temperatura com câmera térmica, se disponível"
+   ],
+   "instrumento": "Câmera térmica (opcional)",
+   "frase_laudo": "Constatado(a) [desarme/aquecimento] do disjuntor do circuito [n]. Recomenda-se verificação por eletricista.",
+   "erro_comum": "Ligar todas as cargas de uma vez e não saber qual circuito falhou.",
+   "normas": [
+    "ABNT NBR 5410"
+   ]
+  },
+  {
+   "id": "D44",
+   "sistema": "S5",
+   "itens_cl_ve_01": [
+    "EL-02"
+   ],
+   "titulo": "Ponto de luz ou fiação sem arremate",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Pontos de luz no teto",
+    "Caixas de passagem",
+    "Pontos de ar-condicionado"
+   ],
+   "conforme": "Pontos arrematados, condutores protegidos.",
+   "nao_conforme": "Condutor exposto sem isolação ou caixa sem tampa.",
+   "gatilhos": {
+    "P1": "Condutor energizado exposto ao toque.",
+    "P2": "Caixa sem tampa.",
+    "P3": "Arremate de gesso ou pintura irregular."
+   },
+   "como_testar": [
+    "Varredura visual do teto e das paredes"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatado(a) [condutor exposto/caixa sem tampa] em [ambiente]. Recomenda-se arremate.",
+   "erro_comum": "Confundir o ponto previsto sem luminária (escopo do morador) com defeito.",
+   "normas": [
+    "ABNT NBR 5410"
+   ]
+  },
+  {
+   "id": "D45",
+   "sistema": "S6",
+   "itens_cl_ve_01": [
+    "PS-02",
+    "HS-03"
+   ],
+   "titulo": "Água escapa do box para o banheiro",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Soleira ou desnível do box",
+    "Encontro do vidro com o piso",
+    "Ralo do box"
+   ],
+   "conforme": "Água do banho fica contida no box.",
+   "nao_conforme": "Água passa para o piso do banheiro.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Água escapa e empoça no banheiro.",
+    "P3": "Escape mínimo junto ao vidro."
+   },
+   "como_testar": [
+    "Abrir o chuveiro por alguns minutos",
+    "Observar a soleira e o encontro do vidro"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado escape de água do box para o piso do banheiro em [local]. Recomenda-se correção do desnível ou da vedação.",
+   "erro_comum": "Testar sem o vidro do box instalado e aprovar mesmo assim.",
+   "normas": [
+    "ABNT NBR 15575-3",
+    "Projeto executivo"
+   ]
+  },
+  {
+   "id": "D46",
+   "sistema": "S6",
+   "itens_cl_ve_01": [
+    "PV-03",
+    "TT-01"
+   ],
+   "titulo": "Umidade no pé da parede de área molhada",
+   "captura": [
+    "R360",
+    "RSEN",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Parede do lado seco vizinha ao box",
+    "Rodapé junto à área de serviço",
+    "Teto do andar de baixo, se acessível"
+   ],
+   "conforme": "Parede seca dos dois lados.",
+   "nao_conforme": "Mancha, bolha na pintura ou umidade na base da parede.",
+   "gatilhos": {
+    "P1": "Umidade ativa indicando falha de impermeabilização.",
+    "P2": "Mancha de umidade seca.",
+    "P3": null
+   },
+   "como_testar": [
+    "Varredura visual da face seca da parede",
+    "Confirmar com medidor de umidade ou câmera térmica"
+   ],
+   "instrumento": "Medidor de umidade, câmera térmica",
+   "frase_laudo": "Constatada umidade na base da parede [local] de [ambiente], vizinha à área molhada. Recomenda-se investigação da impermeabilização.",
+   "erro_comum": "Olhar só dentro do banheiro e não o lado de fora da parede.",
+   "normas": [
+    "ABNT NBR 9575",
+    "ABNT NBR 15575-3"
+   ]
+  },
+  {
+   "id": "D47",
+   "sistema": "S6",
+   "itens_cl_ve_01": [
+    "PV-03",
+    "BL-02"
+   ],
+   "titulo": "Vedação ausente em encontro de box, bancada e louça",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Encontro da bancada com a parede",
+    "Base da bacia",
+    "Cantos do box"
+   ],
+   "conforme": "Encontros vedados de forma contínua.",
+   "nao_conforme": "Silicone ou rejunte ausente, descolado ou com falha.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Falta de vedação em área molhada.",
+    "P3": "Acabamento irregular do selante."
+   },
+   "como_testar": [
+    "Varredura visual dos encontros"
+   ],
+   "instrumento": "Lanterna",
+   "frase_laudo": "Constatada falta de vedação em [encontro] de [ambiente]. Recomenda-se aplicação de selante.",
+   "erro_comum": "Esquecer a vedação atrás da bacia.",
+   "normas": [
+    "ABNT NBR 13754"
+   ]
+  },
+  {
+   "id": "D48",
+   "sistema": "S6",
+   "itens_cl_ve_01": [
+    "HS-05"
+   ],
+   "titulo": "Ensaio de estanqueidade não comprovado",
+   "captura": [
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Registros da construtora",
+    "Termo de entrega",
+    "Manual do proprietário"
+   ],
+   "conforme": "Registro do teste de estanqueidade das áreas impermeabilizadas disponível.",
+   "nao_conforme": "Sem registro do teste de estanqueidade.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Ausência de registro do teste.",
+    "P3": null
+   },
+   "como_testar": [
+    "Solicitar o registro do teste de estanqueidade das áreas molhadas e varandas"
+   ],
+   "instrumento": "Documentação da obra",
+   "frase_laudo": "Não foi apresentado registro do teste de estanqueidade das áreas impermeabilizadas da unidade. Recomenda-se solicitar à construtora.",
+   "erro_comum": "Aceitar a declaração verbal no lugar do registro.",
+   "normas": [
+    "ABNT NBR 9574"
+   ]
+  },
+  {
+   "id": "D49",
+   "sistema": "S7",
+   "itens_cl_ve_01": [
+    "PS-01",
+    "RS-01",
+    "HS-01",
+    "HS-03",
+    "HS-02"
+   ],
+   "titulo": "Item do memorial ausente ou diferente",
+   "captura": [
+    "R360",
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Pisos e rodapés",
+    "Louças, metais e assentos",
+    "Acabamentos especificados"
+   ],
+   "conforme": "Unidade conforme o memorial descritivo.",
+   "nao_conforme": "Item previsto ausente ou entregue com especificação diferente.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Item previsto ausente.",
+    "P3": "Especificação diferente de efeito estético."
+   },
+   "como_testar": [
+    "Levar o memorial descritivo",
+    "Conferir item a item por ambiente"
+   ],
+   "instrumento": "Memorial descritivo",
+   "frase_laudo": "Constatado(a) [ausência/divergência] de [item] em [ambiente] em relação ao memorial descritivo. Recomenda-se adequação.",
+   "erro_comum": "Apontar como defeito o que o memorial deixa para o morador.",
+   "normas": [
+    "Memorial descritivo (Lei 4.591/1964, art. 32)"
+   ]
+  },
+  {
+   "id": "D50",
+   "sistema": "S7",
+   "itens_cl_ve_01": [
+    "PV-04"
+   ],
+   "titulo": "Dimensão ou pé-direito diferente do projeto",
+   "captura": [
+    "RSEN",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Comprimento e largura dos ambientes",
+    "Pé-direito",
+    "Vãos de portas e janelas"
+   ],
+   "conforme": "Medidas compatíveis com o projeto.",
+   "nao_conforme": "Diferença relevante em relação ao projeto.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Diferença que afeta uso ou mobiliário.",
+    "P3": "Diferença pequena."
+   },
+   "como_testar": [
+    "Comparar a nuvem de pontos do robô com a planta",
+    "Confirmar com trena os ambientes com diferença"
+   ],
+   "instrumento": "Trena a laser",
+   "frase_laudo": "Constatada diferença de [cm] em [dimensão] de [ambiente] em relação ao projeto. Recomenda-se esclarecimento pela construtora.",
+   "erro_comum": "Medir sobre o contrapiso e comparar com medida de piso acabado.",
+   "normas": [
+    "Projeto aprovado e memorial descritivo"
+   ]
+  },
+  {
+   "id": "D51",
+   "sistema": "S7",
+   "itens_cl_ve_01": [
+    "PS-05",
+    "PT-02"
+   ],
+   "titulo": "Limpeza final incompleta",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Vidros e esquadrias",
+    "Batentes com fita",
+    "Louças e bancadas"
+   ],
+   "conforme": "Unidade limpa, sem fitas, etiquetas nem resíduos.",
+   "nao_conforme": "Fita de proteção, etiqueta, pó ou resíduo de obra.",
+   "gatilhos": {
+    "P1": null,
+    "P2": null,
+    "P3": "Qualquer item de limpeza pendente."
+   },
+   "como_testar": [
+    "Varredura visual de todos os ambientes"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatada limpeza final incompleta em [ambiente]: [descrição]. Recomenda-se limpeza antes da entrega.",
+   "erro_comum": "Misturar limpeza com defeito no mesmo apontamento.",
+   "normas": [
+    "Memorial descritivo"
+   ]
+  },
+  {
+   "id": "D52",
+   "sistema": "S7",
+   "itens_cl_ve_01": [],
+   "titulo": "Manual do proprietário e termos de garantia não entregues",
+   "captura": [
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Manual de uso, operação e manutenção",
+    "Termo de garantia",
+    "Projetos de instalações (as built)"
+   ],
+   "conforme": "Manual e termos entregues com a unidade.",
+   "nao_conforme": "Documentação ausente ou incompleta.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Manual ou termo de garantia ausente.",
+    "P3": null
+   },
+   "como_testar": [
+    "Solicitar e conferir o manual, o termo de garantia e os projetos"
+   ],
+   "instrumento": "Lista de documentos",
+   "frase_laudo": "Não foram entregues [documentos] na vistoria. Recomenda-se solicitar à construtora.",
+   "erro_comum": "Assinar o termo de recebimento sem receber o manual.",
+   "normas": [
+    "ABNT NBR 14037",
+    "ABNT NBR 17170"
+   ]
+  }
+ ]
+}

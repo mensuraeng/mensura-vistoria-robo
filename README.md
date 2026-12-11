@@ -1,0 +1,36 @@
+# MENSURA · Vistoria de entrega com robô 360° + IA
+
+Material técnico do protótipo de vistoria de entrega de imóveis da MENSURA Engenharia: o robô capta a unidade em vídeo 360°, a IA faz a leitura visual, o técnico confere em campo o que exige contato ou medição, e o engenheiro responsável revisa e assina o laudo.
+
+**Situação:** minuta técnica (Rev. 00), sujeita à validação do responsável técnico. Não usar como laudo real.
+
+## Entregáveis (`out/`)
+- `MENSURA-Catalogo-Defeitos-CL-VE-02.pdf`: catálogo de 52 defeitos em 7 sistemas (27 p.). Cada ficha traz o critério de conformidade, onde olhar, como testar, a prioridade P1–P3, a frase do laudo e quem capta o defeito.
+- `MENSURA-Modelo-Laudo-Vistoria-Entrega.pdf`: laudo-modelo anonimizado (28 p.), com redação gerada pelo catálogo.
+- `CL-VE-02.json`: o catálogo em formato de máquina, para alimentar a leitura por IA.
+
+## Quem capta cada defeito
+| Código | Captura | Defeitos (captura principal) |
+|---|---|---|
+| R360 | Robô · câmera 360° | 30 |
+| RSEN | Robô · sensor embarcado | 1 |
+| TEC | Técnico em campo | 19 |
+| DOC | Conferência documental | 2 |
+
+Previsão de cobertura, a medir no piloto: o robô capta sozinho 16 defeitos e faz a triagem de 21 para o técnico confirmar; 15 ficam só com técnico ou documento.
+
+## Como gerar
+Requisitos: Python 3.11+, Playwright com Chrome (`pip install playwright pymupdf pillow`).
+```
+python3 catalogo_cl_ve_02.py   # valida o catálogo e gera out/CL-VE-02.json
+python3 build.py && python3 mkpdf.py   # laudo-modelo
+python3 build_catalogo.py      # catálogo em PDF
+```
+`catalogo_cl_ve_02.py` é a fonte única: alterar defeito, prioridade ou frase ali e regenerar.
+
+## Notas
+- Os gatilhos P1–P3 são critério MENSURA, inspirado no princípio de priorização da ABNT NBR 16747; a norma não traz essa tabela.
+- As normas citadas são referência de consulta; o laudo não substitui ensaio de conformidade.
+- Fotos (`fotos-m/`) de vistoria real com autorização, unidade e cliente não identificados.
+
+© MENSURA Engenharia. Uso restrito: não redistribuir sem autorização.
