@@ -2,7 +2,7 @@
 """Gera o PDF do catálogo MENSURA CL-VE-02 (fichas completas, 2 por página)."""
 import base64, html, asyncio
 from pathlib import Path
-from catalogo_cl_ve_02 import CAT, CAPTURA, PRIORIDADE, SISTEMAS, REV, cobertura
+from catalogo_cl_ve_02 import CAT, CAPTURA, PRIORIDADE, SISTEMAS, REV, cobertura, NATUREZA_ROT
 W = Path(__file__).parent
 e = html.escape
 LOGO = base64.b64encode((W / 'logo-a.png').read_bytes()).decode()
@@ -11,7 +11,7 @@ COB = cobertura()
 SNOME = dict(SISTEMAS)
 
 def head():
-    return f'<div class="hd"><span>Catálogo de defeitos de vistoria de entrega · CL-VE-02 · Rev. 00</span><img src="data:image/png;base64,{LOGO_S}"></div>'
+    return f'<div class="hd"><span>Catálogo de defeitos de vistoria de entrega · CL-VE-02 · Rev. 01</span><img src="data:image/png;base64,{LOGO_S}"></div>'
 def foot():
     return '<div class="ft"><span>MENSURA Engenharia · Vistoria Robô · minuta técnica</span><span>Página @N de @T</span></div>'
 
@@ -22,12 +22,13 @@ def ficha(d):
     test = ''.join(f'<li>{e(x)}</li>' for x in d['como_testar'])
     itens = ', '.join(d['itens_cl_ve_01']) or '—'
     return f'''<article class="fi">
-<div class="t"><span class="id">{d['id']}</span><div><small>{d['sistema']} · {e(SNOME[d['sistema']])} · CL-VE-01: {itens}</small><h3>{e(d['titulo'])}</h3></div></div>
-<div class="caps">{caps}</div>
+<div class="t"><span class="id">{d['id']}</span><div><small>{d['sistema']} · {e(SNOME[d['sistema']])} · CL-VE-01: {itens} · {e(NATUREZA_ROT[d['natureza']])}</small><h3>{e(d['titulo'])}</h3></div></div>
+<div class="caps">{caps}{'<span class="t3">FALHA APARENTE · REGISTRAR NO ATO DA ENTREGA (NBR 17170)</span>' if d['falha_aparente_17170'] else ''}</div>
 <div class="cn"><div class="c"><b>CONFORME</b>{e(d['conforme'])}</div><div class="n"><b>NÃO CONFORME</b>{e(d['nao_conforme'])}</div></div>
 <div class="g3"><div><h4>ONDE OLHAR</h4><ol class="oo">{onde}</ol></div>
 <div><h4>COMO TESTAR</h4><ul>{test}</ul><p class="ins"><b>Instrumento:</b> {e(d['instrumento'])}</p></div>
 <div><h4>PRIORIDADE</h4>{gat}</div></div>
+{('<div class="crt"><b>Critério de referência:</b> '+e(d['criterio'])+'</div>') if d['criterio'] else ''}{('<div class="crt gar"><b>Garantia recomendada (NBR 17170, T2):</b> '+e(d['garantia_17170'])+'</div>') if d['garantia_17170'] else ''}
 <div class="lau"><h4>PARA O LAUDO</h4><code>{e(d['frase_laudo']).replace('Recomenda-se','Recomenda‑se')}</code></div>
 <div class="rod"><span class="er"><b>Erro comum:</b> {e(d['erro_comum'])}</span><span class="nr"><b>Referência:</b> {e(' · '.join(d['normas']))}</span></div>
 </article>'''
@@ -47,7 +48,7 @@ pages.append(f'''<section class="pg capa">
 <div class="two"><div><h4>SISTEMAS</h4><table><tr><th></th><th>SISTEMA</th><th>QTD.</th><th>FICHAS</th></tr>{srows}</table></div>
 <div><h4>CAPTURA (PRINCIPAL)</h4><table><tr><th></th><th>QUEM CAPTA</th><th>QTD.</th></tr>{legc}</table>
 <h4>PRIORIDADE (CRITÉRIO MENSURA)</h4><div class="prl">{legp}</div></div></div>
-<p class="nota">A prioridade segue o princípio de priorização da ABNT NBR 16747; os gatilhos de cada ficha são critério MENSURA, não tabela da norma. RSEN considera LiDAR com precisão de centímetros: tolerâncias em milímetros (prumo, planeza, ressalto) ficam com o técnico. As normas citadas são referência de consulta; o laudo não substitui ensaio de conformidade.</p>
+<p class="nota"><b>Enquadramento:</b> vistoria de entrega é vistoria de constatação com análise comparativa de conformidade (ABNT NBR 13752:2024) frente a projeto, memorial e normas. {sum(d['falha_aparente_17170'] for d in CAT)} fichas são falhas aparentes que a ABNT NBR 17170:2022 (9.4, Tabela 3) manda identificar no ato da entrega; {sum(1 for d in CAT if d['garantia_17170'])} trazem o prazo de garantia recomendado (Tabela 2) e {sum(1 for d in CAT if d['criterio'])} trazem critério numérico. A prioridade P1–P3 é critério MENSURA, não tabela de norma. RSEN considera LiDAR com precisão de centímetros: tolerâncias em milímetros (prumo, planeza, ressalto) ficam com o técnico. As normas citadas são referência de consulta; os valores numéricos devem ser conferidos na edição vigente; o laudo não substitui ensaio de conformidade.</p>
 {foot()}</section>''')
 for i in range(0, len(CAT), 2):
     pages.append(f'<section class="pg">{head()}{"".join(ficha(d) for d in CAT[i:i+2])}{foot()}</section>')
@@ -71,6 +72,7 @@ h1{font-size:38px;line-height:1.05;margin:22px 0 10px;color:#123c31}h4{font-size
 .g3{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:10px}.g3 ul,.g3 ol{margin:0;padding-left:16px;line-height:1.4}.oo{list-style:none;padding-left:0!important}.oo li{margin-bottom:3px}.oo b{display:inline-block;width:18px;height:18px;border-radius:9px;background:#c77700;color:#fff;text-align:center;line-height:18px;margin-right:5px}
 .ins{margin:5px 0 0;color:#3c4a45}.g{line-height:1.35;margin-bottom:4px;display:flex;align-items:flex-start}.g .pr{flex:none}.oo li{display:flex}.oo b{flex:none}.g i{color:#7d8b97}
 .lau code{display:block;background:#f4f7f6;border-left:3px solid #145a46;padding:6px 8px;font-family:Menlo,monospace;font-size:12px;line-height:1.45;white-space:normal}
+.t3{display:inline-block;background:#fff4e0;color:#8a5200;border:1px solid #c77700;border-radius:3px;padding:1px 6px;font-weight:700;font-size:11px}.crt{margin:5px 0 0;padding:4px 8px;background:#eef3f1;border-radius:3px;line-height:1.35}.crt b{color:#145a46}.crt.gar{background:#f6f3ea}.crt.gar b{color:#6b5a1e}
 .rod{position:absolute;bottom:8px;left:12px;right:12px;display:grid;grid-template-columns:1.3fr 1fr;gap:10px;line-height:1.35}.er b{color:#b3261e}.nr{color:#4f5c57}'''
 doc = f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>MENSURA — Catálogo CL-VE-02</title><style>{CSS}</style></head><body>{body}</body></html>'
 (W / 'out').mkdir(exist_ok=True)

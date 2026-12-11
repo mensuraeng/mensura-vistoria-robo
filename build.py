@@ -3,7 +3,7 @@
 Conteúdo 100% MENSURA: checklist próprio CL-VE-01, catálogo de defeitos CL-VE-02, planta genérica, valores ilustrativos.
 Conteúdo próprio MENSURA (checklist, catálogo, planta genérica e textos)."""
 import base64, html
-from catalogo_cl_ve_02 import CAT, BY_ID, CAPTURA, PRIORIDADE, SISTEMAS, cobertura, REV as REVC
+from catalogo_cl_ve_02 import CAT, BY_ID, CAPTURA, PRIORIDADE, SISTEMAS, cobertura, REV as REVC, NATUREZA_ROT
 from pathlib import Path
 W = Path(__file__).parent
 b64 = lambda p: base64.b64encode((W / p).read_bytes()).decode()
@@ -140,7 +140,7 @@ CARDS = [('i-004',1,'HS-01'),('i-005',1,'HS-03'),('i-006',1,'HS-04'),('i-007',4,
 LAB = {'OK':'Sem apontamento','AP':'Apontado','VP':'Verificação presencial','NA':'Não se aplica'}
 
 def head(n):
-    return f'''<div class="hd"><span>Laudo de vistoria de entrega · VR-AAAAMMDD-NN · Rev. 00</span>
+    return f'''<div class="hd"><span>Laudo de vistoria de entrega · VR-AAAAMMDD-NN · Rev. 01</span>
 <img src="data:image/png;base64,{LOGO_S}"></div>'''
 def foot(n, total):
     return f'<div class="ft"><span>MENSURA · Modelo de laudo · unidade e cliente anonimizados</span><span>Página {n} de {total}</span></div>'
@@ -179,8 +179,9 @@ pages.append(f'''<section class="pg capa"><div class="wm"></div>
 <div class="campos">
 <div><b>EMPREENDIMENTO</b><span>Nome do empreendimento</span></div><div><b>CONSTRUTORA / CLIENTE</b><span>Razão social</span></div>
 <div><b>TORRE / UNIDADE</b><span>Torre — Apto —</span></div><div><b>DATA DA VISTORIA (CAPTURA)</b><span>dd/mm/aaaa, hh:mm a hh:mm</span></div>
+<div><b>PROTOCOLO DO PROJETO</b><span>dd/mm/aaaa (define NBR 15575 e 17170 aplicáveis)</span></div><div><b>DOCUMENTO DE CONCLUSÃO</b><span>Habite-se / auto de conclusão nº — de dd/mm/aaaa</span></div>
 <div><b>RESPONSÁVEL TÉCNICO</b><span>Engenheiro(a) civil</span></div><div><b>CREA / ART Nº</b><span>— / —</span></div></div>
-<div class="ft"><span>MENSURA Engenharia · Vistoria Robô</span><span>Documento VR-AAAAMMDD-NN · Rev. 00 · Sem validade sem assinatura e ART</span></div></section>''')
+<div class="ft"><span>MENSURA Engenharia · Vistoria Robô</span><span>Documento VR-AAAAMMDD-NN · Rev. 01 · Sem validade sem assinatura e ART</span></div></section>''')
 
 # 2 checklist + planta
 rows = ''
@@ -231,7 +232,12 @@ pages.append(f'''<section class="pg">{head(4)}<div class="wm"></div>
 TOC_IDX=len(pages)-1
 
 # redação gerada a partir do catálogo
-red = ''.join(f'<tr><td class="cd">{c}</td><td class="cd">{df}</td><td><span class="pr {pr}">{pr}</span></td><td>{e(AMB[a][0])}</td><td class="rd">{e(redacao(x))}</td></tr>' for x in AP for a,c,o,d,ev,df,pr,_ in [x])
+def _g(df):
+    d=BY_ID[df]; z=[NATUREZA_ROT[d['natureza']]]
+    if d['falha_aparente_17170']: z.append('falha aparente: registrar no ato (NBR 17170, T3)')
+    if d['garantia_17170']: z.append('garantia recomendada: '+d['garantia_17170'])
+    return '<br><span class="dc">'+e(' · '.join(z))+'</span>'
+red = ''.join(f'<tr><td class="cd">{c}</td><td class="cd">{df}</td><td><span class="pr {pr}">{pr}</span></td><td>{e(AMB[a][0])}</td><td class="rd">{e(redacao(x))}{_g(df)}</td></tr>' for x in AP for a,c,o,d,ev,df,pr,_ in [x])
 pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div>
 <h2>Redação dos apontamentos</h2>
 <p class="lead">Cada apontamento está ligado a um defeito do catálogo MENSURA <b>CL-VE-02</b>, que define o critério, a prioridade e a redação. Prioridade sugerida pela leitura, a validar pelo engenheiro responsável.</p>
@@ -279,8 +285,8 @@ for i,(nome, na) in enumerate(AMB):
 pres = [(c,it,cr) for cat,c,it,cr,v in ITEMS if not v]
 def _dtec(c): return ', '.join(d['id'] for d in CAT if c in d['itens_cl_ve_01'] and ('TEC' in d['captura'] or 'DOC' in d['captura']))
 prow=''.join(f'<tr><td class="cd">{c}</td><td><b>{e(it)}</b></td><td>{e(cr)}</td><td class="dc">{_dtec(c)}</td><td class="box"></td><td class="box"></td></tr>' for c,it,cr in pres)
-_doc=[d for d in CAT if d['captura'][0]=='DOC']
-prow+=''.join(f'<tr><td class="cd">{d["id"]}</td><td><b>{e(d["titulo"])}</b></td><td>{e(d["como_testar"][0])}</td><td class="dc">documental</td><td class="box"></td><td class="box"></td></tr>' for d in _doc)
+_doc=[d for d in CAT if d['captura'][0]=='DOC' or (not d['itens_cl_ve_01'] and d['captura'][0]=='TEC')]
+prow+=''.join(f'<tr><td class="cd">{d["id"]}</td><td><b>{e(d["titulo"])}</b></td><td>{e(d["como_testar"][0])}</td><td class="dc">{"documental" if d["captura"][0]=="DOC" else "campo"}</td><td class="box"></td><td class="box"></td></tr>' for d in _doc)
 pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div>
 <small class="k">SEÇÃO 6</small><h2>Verificações de campo e assinatura</h2>
 <p class="lead">Itens que o vídeo não responde. O vistoriador confere em todos os ambientes onde se aplicam e registra o resultado.</p>
@@ -305,10 +311,30 @@ pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div>
 <tr><td><b>Percussão</b></td><td>Peça cerâmica oca só se identifica pelo som.</td></tr>
 <tr><td><b>Teste funcional</b></td><td>Portas, janelas, metais, descarga, tomadas, quadro e vazamentos precisam ser acionados.</td></tr>
 <tr><td><b>Defeitos finos</b></td><td>Fissura capilar e risco de 1 mm dependem da distância e da resolução da câmera; conferir de perto.</td></tr></table>
-<h3>Ressalvas</h3><ul class="mt"><li>ABNT NBR 15575 e NBR 5674 são referências de consulta; este documento não é ensaio de conformidade normativa.</li>
+<h3>Ressalvas</h3><ul class="mt"><li>As normas citadas são referência de comparação; este documento não é ensaio de conformidade normativa. Enquadramento e aplicabilidade no Anexo A · continuação.</li>
 <li>Itens de escopo (piso acabado, rodapé, assento de bacia, chuveiro) são confrontados com o memorial descritivo da unidade.</li>
 <li>Áreas comuns, hall e elevador ficam fora, salvo contratação específica.</li></ul>
 {foot(0,0)}</section>''')
+
+pages.append(f"""<section class="pg">{head(0)}<div class="wm"></div><small class="k">ANEXO A · CONTINUAÇÃO</small><h2>Enquadramento normativo, garantias e evidência</h2>
+<h3>Natureza da vistoria</h3>
+<p class="lead">Vistoria de entrega e recebimento: <b>constatação</b> do estado da unidade com <b>análise comparativa de conformidade</b> frente ao projeto aprovado, ao memorial descritivo e às normas aplicáveis, nos termos da ABNT NBR 13752:2024. Não é inspeção predial de edificação em uso (NBR 16747) nem perícia de nexo causal.</p>
+<h3>Aplicabilidade das normas a esta unidade</h3>
+<table class="fx"><tr><th>NORMA</th><th>APLICA-SE QUANDO</th><th>NESTA UNIDADE</th></tr>
+<tr><td><b>ABNT NBR 15575 (desempenho)</b></td><td>Projeto protocolado a partir de 19/07/2013.</td><td class="box" style="width:30%"></td></tr>
+<tr><td><b>ABNT NBR 17170:2022 (garantias)</b></td><td>Projeto protocolado mais de 180 dias após a publicação da norma (dez/2022). Antes disso, prazos pelo termo de garantia da construtora.</td><td class="box"></td></tr>
+<tr><td><b>Memorial descritivo e projeto</b></td><td>Sempre: é a referência do que foi vendido (Lei 4.591/1964, art. 32).</td><td class="box"></td></tr></table>
+<h3>Falha aparente e garantia</h3>
+<p class="lead">A ABNT NBR 17170:2022 (9.4, Tabela 3) relaciona falhas aparentes (lascas, riscos, manchas, diferenças de tonalidade, falhas de rejunte, fixação de louças e metais, espelhos elétricos, regulagem de porta corta-fogo) que devem ser identificadas <b>no ato da entrega</b>; sem registro, a falha pode ser atribuída ao uso. Neste laudo, cada apontamento indica se é falha aparente e o prazo de garantia tecnicamente recomendado (Tabela 2), contado do documento de conclusão. Prazos efetivos: os do termo de garantia da construtora e da legislação.</p>
+<h3>Terminologia</h3>
+<p class="lead">{' · '.join(f'<b>{e(v)}</b>' for v in NATUREZA_ROT.values())}. A prioridade P1 a P3 é critério MENSURA de risco (segurança e saúde, uso, estético), não tabela de norma.</p>
+<h3>Cadeia de evidência</h3>
+<ul class="mt"><li>Vídeo 360° original preservado sem edição, com data, hora e identificação da unidade; resumo criptográfico (SHA-256) do arquivo registrado neste laudo.</li>
+<li>Cada apontamento indica o quadro do vídeo (minuto e segundo) e a posição na planta.</li>
+<li>Medidas com instrumento registram o instrumento e a leitura; medidas do sensor do robô registram a incerteza (escala de centímetros).</li></ul>
+<h3>Limitações</h3>
+<ul class="mt"><li>Sem ensaios destrutivos nem abertura de forros, shafts ou paredes.</li><li>Itens sem água, energia, gás ou acesso ficam pendentes por falta de condição, nunca aprovados.</li><li>Vícios ocultos, que só se manifestam com o uso, estão fora do alcance desta vistoria.</li></ul>
+{foot(0,0)}</section>""")
 pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div><small class="k">ANEXO B</small><h2>Recomendações para a captura</h2>
 <table class="fx"><tr><th>AJUSTE</th><th>O QUE FAZER</th></tr>
 <tr><td><b>Câmera em mastro</b></td><td>1,2 a 1,5 m de altura: recupera o piso perto do robô e melhora teto e esquadrias.</td></tr>
@@ -319,7 +345,7 @@ pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div><small class
 {foot(0,0)}</section>''')
 
 # Anexo C · catálogo CL-VE-02 (resumo)
-_cap = lambda d: ' + '.join(d['captura'])
+_cap = lambda d: ' + <wbr>'.join(d['captura'])
 _its = lambda d: ', '.join('<span class="nw">'+x+'</span>' for x in d['itens_cl_ve_01']) or '—'
 crow=[]
 for sid, snome in SISTEMAS:
@@ -342,7 +368,7 @@ for j,ch in enumerate(chunks):
 <div class="capl">{leg}</div>'''
     else:
         top='<small class="k">ANEXO C · CONTINUAÇÃO</small><h2>Catálogo de defeitos CL-VE-02</h2>'
-    pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div>{top}<table class="fx cat2"><colgroup><col style="width:9%"><col style="width:39%"><col style="width:16%"><col style="width:14%"><col style="width:22%"></colgroup>{CTH}{"".join(ch)}</table>{foot(0,0)}</section>''')
+    pages.append(f'''<section class="pg">{head(0)}<div class="wm"></div>{top}<table class="fx cat2"><colgroup><col style="width:9%"><col style="width:37%"><col style="width:15%"><col style="width:16%"><col style="width:23%"></colgroup>{CTH}{"".join(ch)}</table>{foot(0,0)}</section>''')
 
 TOTAL = len(pages)
 import re as _re
@@ -392,7 +418,7 @@ tr.AP td{background:#fdf1f0}.fx em{color:#b3261e;font-size:12px}.box{width:30px;
 .pr{display:inline-block;padding:1px 6px;border-radius:3px;font-weight:700;font-size:12px;color:#fff}.pr.P1{background:#b3261e}.pr.P2{background:#c77700}.pr.P3{background:#7d8b97}
 .prl{display:grid;gap:4px;margin-top:8px;font-size:12px;color:#3c4a45}.prl .pr{margin-right:6px}
 .capl{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;font-size:12px;color:#3c4a45;margin:4px 0 8px}.capl b{color:#145a46;margin-right:4px}
-.lead.sm{margin-top:8px}.nw{white-space:nowrap}.cat2{table-layout:fixed}'''
+.lead.sm{margin-top:8px}.nw{white-space:nowrap}.cat2{table-layout:fixed}.cat2 td.cp{white-space:normal!important;word-break:normal}'''
 doc = f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>MENSURA — Modelo de Laudo de Vistoria de Entrega</title><style>{CSS}</style></head><body>{"".join(out)}</body></html>'
 (W/'out').mkdir(exist_ok=True)
 (W/'out/laudo-modelo.html').write_text(doc)

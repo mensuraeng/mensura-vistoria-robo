@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Catálogo MENSURA CL-VE-02 — defeitos de vistoria de entrega (Rev. 00, minuta técnica).
+"""Catálogo MENSURA CL-VE-02 — defeitos de vistoria de entrega (Rev. 01, minuta técnica).
 
 Texto próprio da MENSURA a partir das normas citadas. A estrutura da ficha foi inspirada
 em material de mercado, mas nenhum conteúdo de terceiros foi copiado.
@@ -9,13 +9,18 @@ Cada defeito liga-se a um item do checklist CL-VE-01 e diz QUEM o capta:
   TEC  = técnico em campo (contato, instrumento de precisão, teste funcional)
   DOC  = conferência documental (memorial, manual, ensaios, termos)
 A ordem da lista de captura é a ordem de preferência: a primeira é a captura principal.
-Prioridade: classificação MENSURA (P1 > P2 > P3), inspirada no princípio de priorização
-da ABNT NBR 16747; os gatilhos abaixo são critério MENSURA, não tabela da norma.
+Enquadramento (Rev. 01): vistoria de entrega = vistoria de constatação + análise comparativa
+de conformidade (ABNT NBR 13752:2024) frente a projeto, memorial e normas. Falhas aparentes
+devem ser registradas no ato da entrega (ABNT NBR 17170:2022, 9.4 e Tabela 3); prazos de
+garantia por sistema conforme NBR 17170 Tabela 2 (prazo tecnicamente recomendado).
+Prioridade: critério MENSURA (P1 > P2 > P3) por risco à segurança/saúde, ao uso e estético;
+não é tabela de norma. Valores numéricos marcados no campo `criterio` devem ser conferidos
+na edição vigente da norma pelo responsável técnico antes do uso em laudo.
 """
 import json
 from pathlib import Path
 
-REV = 'Rev. 00 · minuta técnica, sujeita à validação do responsável técnico'
+REV = 'Rev. 01 · minuta técnica, sujeita à validação do responsável técnico'
 CAPTURA = {
     'R360': 'Robô · câmera 360°',
     'RSEN': 'Robô · sensor embarcado',
@@ -31,10 +36,10 @@ SISTEMAS = [
     ('S1', 'Pisos, rodapés e soleiras'),
     ('S2', 'Paredes, teto e pintura'),
     ('S3', 'Esquadrias, portas, vidros e guarda-corpo'),
-    ('S4', 'Hidrossanitário, louças e bancadas'),
-    ('S5', 'Elétrica'),
+    ('S4', 'Hidrossanitário, gás, louças e bancadas'),
+    ('S5', 'Elétrica e sistemas prediais'),
     ('S6', 'Áreas molhadas e impermeabilização'),
-    ('S7', 'Memorial, medidas e entrega'),
+    ('S7', 'Memorial, medidas, área comum e entrega'),
 ]
 
 CAT = []
@@ -526,9 +531,143 @@ D('D52','S7',[],'Manual do proprietário e termos de garantia não entregues',['
   'Assinar o termo de recebimento sem receber o manual.',
   ['ABNT NBR 14037','ABNT NBR 17170'])
 
+# ---------------- Rev. 01 · defeitos incluídos no cruzamento normativo ----------------
+D('D53','S1',[],'Desnível abrupto sem sinalização',['TEC','R360'],
+  ['Transição entre ambientes e para a varanda','Soleira de box e de área de serviço','Rebaixo de porta de entrada'],
+  'Desnível dentro do limite ou sinalizado por mudança de cor, testeira ou faixa.','Degrau abrupto acima do limite, sem sinalização visual.',
+  'Degrau sem sinalização em rota de circulação.','Degrau sinalizado de forma insuficiente.',None,
+  ['Medir a altura do degrau com régua e paquímetro','Verificar se há contraste de cor ou testeira'],
+  'Régua, paquímetro',
+  'Constatado desnível abrupto de [mm] em [local], sem sinalização visual. Recomenda-se sinalização ou correção do desnível.',
+  'Tratar o degrau do box como defeito quando o projeto o prevê e ele está sinalizado.',
+  ['ABNT NBR 15575-3'])
+D('D54','S1',['PS-01'],'Contrapiso com depressão, quebra ou pulverulência',['R360','TEC'],
+  ['Ambientes entregues sem revestimento','Entorno de ralos e shafts','Encontro com paredes'],
+  'Contrapiso plano, íntegro e sem desagregação superficial.','Depressão, quebra, trinca ou superfície que esfarela ao risco.',
+  None,'Contrapiso que esfarela ou soa oco em área extensa.','Depressão ou quebra pontual.',
+  ['Varredura visual com luz rasante','Riscar com prego e percutir os pontos suspeitos'],
+  'Régua de 2 m, prego de aço, martelo de borracha',
+  'Constatado(a) [depressão/quebra/pulverulência] no contrapiso de [ambiente], conforme croqui. Recomenda-se reparo antes da instalação do revestimento.',
+  'Aceitar contrapiso fraco porque o comprador vai cobri-lo com piso.',
+  ['ABNT NBR 17170 (Tabela 3)','ABNT NBR 15575-3'])
+D('D55','S3',[],'Porta corta-fogo sem fechamento automático ou com ferragem falha',['TEC','R360'],
+  ['Hall do andar e escada','Molas aéreas e dobradiças','Barra antipânico e placa de identificação'],
+  'A porta fecha e trava sozinha a partir de qualquer abertura, sem calço.','Porta não fecha sozinha, fica entreaberta, raspa ou está calçada.',
+  'Porta corta-fogo que não fecha sozinha ou está calçada.','Regulagem de mola ou dobradiça falha.','Dano de pintura ou acabamento.',
+  ['Abrir a 90° e soltar: a porta deve fechar e travar','Conferir placa de identificação e estado da folha'],
+  '—',
+  'Constatado que a porta corta-fogo de [local] [não fecha automaticamente/apresenta falha de regulagem]. Recomenda-se regulagem ou substituição da ferragem.',
+  'Vistoriar só a unidade e esquecer a porta corta-fogo do hall, que é área comum.',
+  ['ABNT NBR 11742','ABNT NBR 17170 (Tabela 3)'])
+D('D56','S4',[],'Ponto de gás sem registro, sem vedação ou em ambiente sem ventilação',['TEC','R360','DOC'],
+  ['Ponto do fogão e do aquecedor','Registro de corte e abrigo do medidor','Ventilação permanente do ambiente'],
+  'Registro acessível, tampão vedado e ventilação permanente.','Sem registro ou tampão, cheiro de gás ou ventilação ausente.',
+  'Cheiro de gás, ponto aberto ou aparelho a gás em ambiente sem ventilação.','Registro inacessível ou sem identificação.','Acabamento do abrigo danificado.',
+  ['Conferir registro, tampão e ventilação','Espuma de sabão nas conexões aparentes (ficha D61 para o laudo da rede)'],
+  'Detector de gás portátil, espuma de sabão',
+  'Constatado(a) [falta de registro/falta de vedação/ventilação inadequada] no ponto de gás de [ambiente]. Recomenda-se correção antes da ligação do gás.',
+  'Testar a rede com chama ou ligar aparelho a gás sem conferir a ventilação.',
+  ['ABNT NBR 15526','ABNT NBR 13103'])
+D('D57','S5',[],'Infraestrutura de ar-condicionado ausente ou com dreno sem caimento',['R360','TEC','DOC'],
+  ['Ponto da evaporadora e da condensadora','Saída do dreno','Ponto elétrico dedicado'],
+  'Infraestrutura conforme o memorial: tubulação, dreno com caimento e ponto elétrico.','Infraestrutura ausente, dreno sem caimento ou sem destino, ponto elétrico faltando.',
+  None,'Infraestrutura prevista no memorial ausente ou incompleta.','Acabamento ou tampa faltando.',
+  ['Conferir os pontos contra o memorial','Despejar água no dreno e verificar o escoamento'],
+  'Memorial descritivo, garrafa com água',
+  'Constatado(a) [ausência/falha] na infraestrutura de ar-condicionado de [ambiente]. Recomenda-se adequação ao memorial.',
+  'Não testar o dreno, que só dá problema quando o aparelho já está instalado.',
+  ['Memorial descritivo','ABNT NBR 16401-1'])
+D('D58','S5',[],'Interfone, telefonia ou antena sem funcionamento',['TEC'],
+  ['Interfone da unidade','Tomadas de telefone, dados e TV','Quadro de telecom'],
+  'Interfone chama e fala com a portaria; pontos de telecom identificados.','Interfone mudo, sem chamada ou pontos de telecom sem sinal ou sem cabo-guia.',
+  None,'Interfone sem funcionamento.','Ponto de telecom sem identificação.',
+  ['Chamar a portaria pelo interfone','Conferir a presença de cabo-guia nos pontos de telecom'],
+  '—',
+  'Constatado que [interfone/ponto de telecom] de [ambiente] [não funciona/está incompleto]. Recomenda-se correção.',
+  'Deixar o interfone para depois da mudança, quando a falha vira discussão.',
+  ['ABNT NBR 17170 (Tabela 2)','Memorial descritivo'])
+D('D59','S6',[],'Piso de área molhada sem resistência ao escorregamento comprovada',['DOC','TEC'],
+  ['Box','Varanda descoberta','Área de serviço'],
+  'Ficha técnica do piso comprova atrito adequado ao uso molhado.','Piso polido ou sem comprovação de atrito em área molhada.',
+  'Piso escorregadio dentro do box.','Falta a comprovação do atrito.',None,
+  ['Pedir a ficha técnica do piso e conferir o coeficiente de atrito','Molhar e verificar a aderência com o calçado'],
+  'Ficha técnica do revestimento',
+  'Não comprovada a resistência ao escorregamento do piso de [ambiente]. Recomenda-se apresentar a ficha técnica ou tratar a superfície.',
+  'Julgar o atrito pelo toque da mão seca.',
+  ['ABNT NBR 15575-3','ABNT NBR 13818 (Anexo N)'])
+D('D60','S7',[],'Sinalização de emergência ou de acessibilidade danificada ou ausente',['R360'],
+  ['Placas de rota de fuga','Extintores e hidrantes do andar','Sinalização tátil e visual de acessibilidade'],
+  'Sinalização íntegra, visível e conforme o projeto aprovado.','Placa ausente, quebrada, manchada ou encoberta.',
+  'Rota de fuga sem sinalização.','Placa danificada ou encoberta.','Mancha ou risco.',
+  ['Varredura visual do hall, da escada e do trajeto até a unidade'],
+  '—',
+  'Constatada sinalização de [emergência/acessibilidade] [ausente/danificada] em [local]. Recomenda-se reposição.',
+  'Não registrar a área comum por ser responsabilidade do condomínio: na entrega, ainda é da construtora.',
+  ['ABNT NBR 13434-2','ABNT NBR 9050','ABNT NBR 17170 (Tabela 3)'])
+D('D61','S7',[],'Laudo de estanqueidade do gás ou documentos de instalações não apresentados',['DOC'],
+  ['Laudo de estanqueidade da rede de gás','Projetos as built de instalações','Certificados de equipamentos'],
+  'Documentos apresentados e coerentes com a unidade.','Documento ausente, sem responsável técnico ou de outra unidade.',
+  'Rede de gás sem laudo de estanqueidade.','As built ou certificado ausente.',None,
+  ['Solicitar os documentos e conferir unidade, data e responsável técnico'],
+  'Lista de documentos',
+  'Não foi apresentado [documento] referente a [sistema]. Recomenda-se solicitar à construtora.',
+  'Aceitar laudo genérico do empreendimento sem referência à prumada da unidade.',
+  ['ABNT NBR 15526','ABNT NBR 14037'])
+
+# ---------------- Rev. 01 · camadas normativas por defeito ----------------
+# Critério numérico de referência (conferir na edição vigente antes de usar em laudo).
+CRITERIO = {
+ 'D03': 'Ressalto entre peças ≤ 1 mm; planeza: irregularidade gradual ≤ 3 mm sob régua de 2 m (NBR 13753)',
+ 'D06': 'Caimento em direção ao ralo, sem empoçamento; registrar o caimento medido em % e comparar ao projeto',
+ 'D15': 'Desvio de prumo de parede interna ≤ H/900 (H = altura da parede) (NBR 13749)',
+ 'D16': 'Planeza: ≤ 3 mm sob régua de 2 m; irregularidade abrupta ≤ 1 mm sob régua de 20 cm (NBR 13749)',
+ 'D28': 'Altura ≥ 1,10 m do piso acabado; vão livre ≤ 11 cm; sem elemento escalável até 45 cm (NBR 14718)',
+ 'D42': 'DR de alta sensibilidade (≤ 30 mA) nos circuitos de banheiro, cozinha, área de serviço e tomadas externas (NBR 5410, 5.1.3.2.2)',
+ 'D53': 'Desnível abrupto acima de 5 mm em área privativa exige sinalização visual (NBR 15575-3)',
+ 'D59': 'Coeficiente de atrito dinâmico ≥ 0,4 em área molhada (NBR 13818, Anexo N, via NBR 15575-3)',
+ 'D11': 'Registrar a abertura medida com fissurômetro; abertura ≤ 0,5 mm tratada como fissura (NBR 9575)',
+}
+# Prazo tecnicamente recomendado (NBR 17170:2022, Tabela 2), contado do documento de conclusão.
+GARANTIA = {
+ 'D01':'1 ano (revestimento de piso: perda de aderência)','D03':'1 ano (revestimento de piso)','D04':'1 ano (rejuntamento)',
+ 'D07':'1 ano (revestimento de piso)','D09':'1 ano (rodapés)','D11':'5 anos (vedação: perda de integridade); 3 anos (revestimento argamassado)',
+ 'D13':'3 anos para látex interno de qualidade superior; ver tabela por tipo de tinta','D14':'3 anos (revestimento interno: perda de estanqueidade)',
+ 'D16':'3 anos (revestimento argamassado interno)','D17':'1 ano (forro: fissuras e deformações); 3 anos (dessolidarização)',
+ 'D19':'3 anos (acabamento decorativo aderido)','D22':'1 ano (vedação interface vertical/esquadria); 3 anos (vedação entre componentes)',
+ 'D23':'1 ano (desencaixe e deslocamento); 3 anos (falha de funcionamento)','D24':'5 anos (peitoris: ruptura ou perda de estabilidade)',
+ 'D25':'1 ano (folha de madeira: empenamento e acabamento); 3 anos (ruptura)','D27':'1 ano (desencaixe); 3 anos (falha de funcionamento)',
+ 'D28':'5 anos (guarda-corpo: ruptura ou perda de estabilidade)','D29':'1 ano (oxidação sem perda de seção)',
+ 'D30':'1 ano (flexíveis, sifões, válvulas e ralos)','D31':'1 ano (produto); 3 anos (instalação de ramais)',
+ 'D32':'1 ano (produto); 3 anos (instalação de ramais)','D33':'1 ano (produto); 3 anos (instalação de louças)',
+ 'D34':'1 ano (produto); 3 anos (instalação)','D35':'1 ano (ralos e acabamentos)','D36':'1 ano (produto); 3 anos (instalação de ramais)',
+ 'D37':'1 ano (produto); 3 anos (instalação)','D38':'1 ano (produto e vedação bancada/frontão); 3 anos (instalação)',
+ 'D40':'1 ano (produto); 3 anos (instalação)','D41':'1 ano (produto); 3 anos (instalação)','D42':'1 ano (produto); 3 anos (instalação)',
+ 'D43':'1 ano (produto); 3 anos (instalação)','D45':'5 anos (impermeabilização: perda de estanqueidade)',
+ 'D46':'5 anos (impermeabilização: perda de estanqueidade)','D47':'1 ano (vedação bancada/frontão)',
+ 'D54':'3 anos (contrapiso: dessolidarização e pulverulência)','D55':'1 ano (molas, dobradiças, barras); 3 anos (folha e marcos)',
+ 'D56':'1 ano (produto aparente); 3 anos (produto não acessível e instalação); 5 anos (prumadas)',
+ 'D57':'1 ano (produto); 3 anos (instalação da infraestrutura)','D58':'1 ano (equipamentos); 3 anos (infraestrutura)',
+ 'D60':'1 ano (produto); 3 anos (instalação)',
+}
+# Falhas aparentes que a NBR 17170 (9.4, Tabela 3) manda identificar no ato da entrega.
+APARENTE = {'D02','D04','D05','D12','D13','D17','D18','D19','D20','D21','D23','D25','D26','D34','D37','D38','D39','D54','D55','D60'}
+# Natureza da constatação (terminologia NBR 13752 / IBAPE).
+NATUREZA_ROT = {'A':'Anomalia construtiva (endógena)','F':'Falha de funcionamento','N':'Não conformidade com memorial/projeto','D':'Pendência documental'}
+_F = {'D23','D27','D30','D31','D32','D33','D36','D40','D41','D43','D45','D55','D58'}
+_N = {'D05','D49','D50','D57','D10'}
+_D = {'D48','D52','D59','D61'}
+for d in CAT:
+    d['criterio'] = CRITERIO.get(d['id'])
+    d['garantia_17170'] = GARANTIA.get(d['id'])
+    d['falha_aparente_17170'] = d['id'] in APARENTE
+    d['natureza'] = 'F' if d['id'] in _F else 'N' if d['id'] in _N else 'D' if d['id'] in _D else 'A'
+    if d['falha_aparente_17170'] and not any('17170' in n for n in d['normas']):
+        d['normas'] = d['normas'] + ['ABNT NBR 17170 (Tabela 3)']
+
 assert len({d['id'] for d in CAT}) == len(CAT)
 assert all(d['captura'] and d['captura'][0] in CAPTURA for d in CAT)
 assert all(c in CAPTURA for d in CAT for c in d['captura'])
+assert set(CRITERIO) | set(GARANTIA) | APARENTE <= {d['id'] for d in CAT}
 
 def cobertura():
     """Captura principal e cobertura possível pelo robô (sozinho ou como triagem)."""
@@ -544,6 +683,6 @@ if __name__ == '__main__':
     out = Path(__file__).parent / 'out'
     out.mkdir(exist_ok=True)
     doc = dict(codigo='CL-VE-02', titulo='Catálogo MENSURA de defeitos de vistoria de entrega', revisao=REV,
-               captura=CAPTURA, prioridade=PRIORIDADE, sistemas=dict(SISTEMAS), cobertura=cobertura(), defeitos=CAT)
+               captura=CAPTURA, prioridade=PRIORIDADE, natureza=NATUREZA_ROT, sistemas=dict(SISTEMAS), cobertura=cobertura(), defeitos=CAT)
     (out / 'CL-VE-02.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1))
     print(json.dumps(cobertura(), ensure_ascii=False))

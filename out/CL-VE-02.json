@@ -1,7 +1,7 @@
 {
  "codigo": "CL-VE-02",
  "titulo": "Catálogo MENSURA de defeitos de vistoria de entrega",
- "revisao": "Rev. 00 · minuta técnica, sujeita à validação do responsável técnico",
+ "revisao": "Rev. 01 · minuta técnica, sujeita à validação do responsável técnico",
  "captura": {
   "R360": "Robô · câmera 360°",
   "RSEN": "Robô · sensor embarcado",
@@ -13,26 +13,32 @@
   "P2": "Compromete uso, desempenho ou estanqueidade: corrigir antes da entrega ou no prazo registrado em ata.",
   "P3": "Estético ou ajuste fino: corrigir no prazo registrado em ata."
  },
+ "natureza": {
+  "A": "Anomalia construtiva (endógena)",
+  "F": "Falha de funcionamento",
+  "N": "Não conformidade com memorial/projeto",
+  "D": "Pendência documental"
+ },
  "sistemas": {
   "S1": "Pisos, rodapés e soleiras",
   "S2": "Paredes, teto e pintura",
   "S3": "Esquadrias, portas, vidros e guarda-corpo",
-  "S4": "Hidrossanitário, louças e bancadas",
-  "S5": "Elétrica",
+  "S4": "Hidrossanitário, gás, louças e bancadas",
+  "S5": "Elétrica e sistemas prediais",
   "S6": "Áreas molhadas e impermeabilização",
-  "S7": "Memorial, medidas e entrega"
+  "S7": "Memorial, medidas, área comum e entrega"
  },
  "cobertura": {
-  "total": 52,
+  "total": 61,
   "principal": {
-   "R360": 30,
+   "R360": 33,
    "RSEN": 1,
-   "TEC": 19,
-   "DOC": 2
+   "TEC": 23,
+   "DOC": 4
   },
-  "robo_sozinho": 16,
-  "robo_triagem": 21,
-  "so_humano": 15
+  "robo_sozinho": 17,
+  "robo_triagem": 26,
+  "so_humano": 18
  },
  "defeitos": [
   {
@@ -66,7 +72,11 @@
    "erro_comum": "Percutir só o centro do ambiente e pular cantos, soleiras e entorno de ralos.",
    "normas": [
     "ABNT NBR 13753"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (revestimento de piso: perda de aderência)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D02",
@@ -99,8 +109,13 @@
    "frase_laudo": "Constatada(s) [n] peça(s) [trincada(s)/lascada(s)] no piso de [ambiente], conforme croqui. Recomenda-se substituição das peças.",
    "erro_comum": "Confundir sujeira na junta com trinca na peça.",
    "normas": [
-    "ABNT NBR 13753"
-   ]
+    "ABNT NBR 13753",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D03",
@@ -135,7 +150,11 @@
    "normas": [
     "ABNT NBR 13753",
     "ABNT NBR 15575-3"
-   ]
+   ],
+   "criterio": "Ressalto entre peças ≤ 1 mm; planeza: irregularidade gradual ≤ 3 mm sob régua de 2 m (NBR 13753)",
+   "garantia_17170": "1 ano (revestimento de piso)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D04",
@@ -167,8 +186,13 @@
    "frase_laudo": "Constatadas falhas de rejunte no piso de [ambiente], em [local]. Recomenda-se refazer o rejuntamento no trecho.",
    "erro_comum": "Ignorar as juntas de movimentação e os encontros com a parede.",
    "normas": [
-    "ABNT NBR 13753"
-   ]
+    "ABNT NBR 13753",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (rejuntamento)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D05",
@@ -199,8 +223,13 @@
    "frase_laudo": "Constatada diferença de tonalidade em [n] peça(s) do piso de [ambiente]. Recomenda-se substituição por peças do mesmo lote.",
    "erro_comum": "Avaliar com luz de obra ou lanterna, que distorce o tom.",
    "normas": [
-    "Especificação do fabricante e memorial descritivo"
-   ]
+    "Especificação do fabricante e memorial descritivo",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "N"
   },
   {
    "id": "D06",
@@ -235,7 +264,11 @@
    "normas": [
     "ABNT NBR 15575-3",
     "Projeto executivo"
-   ]
+   ],
+   "criterio": "Caimento em direção ao ralo, sem empoçamento; registrar o caimento medido em % e comparar ao projeto",
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D07",
@@ -270,7 +303,11 @@
    "normas": [
     "ABNT NBR 14833-2",
     "Manual do fabricante"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (revestimento de piso)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D08",
@@ -303,7 +340,11 @@
    "erro_comum": "Apontar como mancha permanente o que é só sujeira.",
    "normas": [
     "Memorial descritivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D09",
@@ -338,7 +379,11 @@
    "erro_comum": "Olhar só os trechos visíveis e esquecer atrás das portas.",
    "normas": [
     "Memorial descritivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (rodapés)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D10",
@@ -373,7 +418,11 @@
    "normas": [
     "Memorial descritivo",
     "Projeto executivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "N"
   },
   {
    "id": "D11",
@@ -409,7 +458,11 @@
    "normas": [
     "ABNT NBR 15575-4",
     "ABNT NBR 13749"
-   ]
+   ],
+   "criterio": "Registrar a abertura medida com fissurômetro; abertura ≤ 0,5 mm tratada como fissura (NBR 9575)",
+   "garantia_17170": "5 anos (vedação: perda de integridade); 3 anos (revestimento argamassado)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D12",
@@ -440,8 +493,13 @@
    "frase_laudo": "Constatado(a) [furo/quina quebrada/amassado] em [ambiente], [local]. Recomenda-se reparo e repintura.",
    "erro_comum": "Esquecer as quinas atrás das portas abertas.",
    "normas": [
-    "Memorial descritivo"
-   ]
+    "Memorial descritivo",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D13",
@@ -472,8 +530,13 @@
    "frase_laudo": "Constatada falha de pintura ([tipo]) em [ambiente], [local]. Recomenda-se repintura do pano inteiro.",
    "erro_comum": "Pedir retoque pontual, que deixa a parede manchada: o correto é o pano inteiro.",
    "normas": [
-    "ABNT NBR 13245"
-   ]
+    "ABNT NBR 13245",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "3 anos para látex interno de qualidade superior; ver tabela por tipo de tinta",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D14",
@@ -511,7 +574,11 @@
    "normas": [
     "ABNT NBR 15575-4",
     "ABNT NBR 9575"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "3 anos (revestimento interno: perda de estanqueidade)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D15",
@@ -545,7 +612,11 @@
    "erro_comum": "Medir com o LiDAR do robô: a precisão de centímetros não serve para tolerância em milímetros.",
    "normas": [
     "ABNT NBR 13749"
-   ]
+   ],
+   "criterio": "Desvio de prumo de parede interna ≤ H/900 (H = altura da parede) (NBR 13749)",
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D16",
@@ -579,7 +650,11 @@
    "erro_comum": "Julgar planeza só pela foto.",
    "normas": [
     "ABNT NBR 13749"
-   ]
+   ],
+   "criterio": "Planeza: ≤ 3 mm sob régua de 2 m; irregularidade abrupta ≤ 1 mm sob régua de 20 cm (NBR 13749)",
+   "garantia_17170": "3 anos (revestimento argamassado interno)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D17",
@@ -613,8 +688,13 @@
    "erro_comum": "Esquecer de olhar para cima: o teto é o item mais pulado na vistoria.",
    "normas": [
     "ABNT NBR 15575-2",
-    "ABNT NBR 15575-5"
-   ]
+    "ABNT NBR 15575-5",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (forro: fissuras e deformações); 3 anos (dessolidarização)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D18",
@@ -646,8 +726,13 @@
    "frase_laudo": "Constatada falha de arremate em [local] de [ambiente]. Recomenda-se ajuste.",
    "erro_comum": "Não abrir o alçapão para conferir o fechamento.",
    "normas": [
-    "Memorial descritivo"
-   ]
+    "Memorial descritivo",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D19",
@@ -680,8 +765,13 @@
    "frase_laudo": "Constatado(a) [peça oca/trinca/recorte irregular] no revestimento de [ambiente], [local]. Recomenda-se substituição.",
    "erro_comum": "Percutir só a altura dos olhos e pular as peças de baixo.",
    "normas": [
-    "ABNT NBR 13754"
-   ]
+    "ABNT NBR 13754",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "3 anos (acabamento decorativo aderido)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D20",
@@ -712,8 +802,13 @@
    "frase_laudo": "Constatado(a) [risco/amassado/sujeira] no perfil da esquadria de [ambiente]. Recomenda-se [limpeza/substituição].",
    "erro_comum": "Conferir só o lado interno.",
    "normas": [
-    "ABNT NBR 10821-2"
-   ]
+    "ABNT NBR 10821-2",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D21",
@@ -744,8 +839,13 @@
    "frase_laudo": "Constatado(a) [trinca/risco] no vidro de [esquadria/box] de [ambiente]. Recomenda-se substituição.",
    "erro_comum": "Olhar o vidro só de frente: o risco aparece contra a luz.",
    "normas": [
-    "ABNT NBR 7199"
-   ]
+    "ABNT NBR 7199",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D22",
@@ -780,7 +880,11 @@
    "erro_comum": "Testar com jato forte direto na borracha, o que reprova esquadria boa.",
    "normas": [
     "ABNT NBR 10821-2"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (vedação interface vertical/esquadria); 3 anos (vedação entre componentes)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D23",
@@ -812,8 +916,13 @@
    "frase_laudo": "Constatado funcionamento inadequado na [janela/porta de correr] de [ambiente]: [descrição]. Recomenda-se regulagem.",
    "erro_comum": "Testar só uma folha quando a esquadria tem duas.",
    "normas": [
-    "ABNT NBR 10821-2"
-   ]
+    "ABNT NBR 10821-2",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (desencaixe e deslocamento); 3 anos (falha de funcionamento)",
+   "falha_aparente_17170": true,
+   "natureza": "F"
   },
   {
    "id": "D24",
@@ -847,7 +956,11 @@
    "erro_comum": "Não olhar a borda externa, onde fica a pingadeira.",
    "normas": [
     "ABNT NBR 15575-4"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "5 anos (peitoris: ruptura ou perda de estabilidade)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D25",
@@ -880,8 +993,13 @@
    "frase_laudo": "Constatado(a) [dano/empeno] na porta de [ambiente]. Recomenda-se [reparo/substituição].",
    "erro_comum": "Não olhar a borda superior da folha.",
    "normas": [
-    "ABNT NBR 15930-2"
-   ]
+    "ABNT NBR 15930-2",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (folha de madeira: empenamento e acabamento); 3 anos (ruptura)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D26",
@@ -912,8 +1030,13 @@
    "frase_laudo": "Constatado(a) [fita de proteção/fresta/guarnição solta] no batente de [ambiente]. Recomenda-se [remoção/arremate].",
    "erro_comum": "Conferir só o lado de dentro do ambiente.",
    "normas": [
-    "Memorial descritivo"
-   ]
+    "Memorial descritivo",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D27",
@@ -947,7 +1070,11 @@
    "normas": [
     "ABNT NBR 15930-2",
     "ABNT NBR 14913"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (desencaixe); 3 anos (falha de funcionamento)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D28",
@@ -982,7 +1109,11 @@
    "erro_comum": "Medir a altura a partir do piso sem considerar a mureta, que vira degrau para criança.",
    "normas": [
     "ABNT NBR 14718"
-   ]
+   ],
+   "criterio": "Altura ≥ 1,10 m do piso acabado; vão livre ≤ 11 cm; sem elemento escalável até 45 cm (NBR 14718)",
+   "garantia_17170": "5 anos (guarda-corpo: ruptura ou perda de estabilidade)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D29",
@@ -1014,7 +1145,11 @@
    "erro_comum": "Olhar só o corrimão e não a base dos montantes.",
    "normas": [
     "ABNT NBR 14718"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (oxidação sem perda de seção)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D30",
@@ -1049,7 +1184,11 @@
    "erro_comum": "Olhar só com tudo fechado: muitos vazamentos aparecem com o ponto em uso.",
    "normas": [
     "ABNT NBR 5626"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (flexíveis, sifões, válvulas e ralos)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D31",
@@ -1082,7 +1221,11 @@
    "erro_comum": "Testar com outros pontos abertos sem anotar a condição.",
    "normas": [
     "ABNT NBR 5626"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação de ramais)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D32",
@@ -1116,7 +1259,11 @@
    "normas": [
     "ABNT NBR 5626",
     "Memorial descritivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação de ramais)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D33",
@@ -1151,7 +1298,11 @@
    "erro_comum": "Acionar a descarga uma única vez.",
    "normas": [
     "ABNT NBR 15097-1"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação de louças)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D34",
@@ -1184,8 +1335,13 @@
    "frase_laudo": "Constatado(a) [trinca/folga] em [louça] de [ambiente]. Recomenda-se [substituição/refixação].",
    "erro_comum": "Não checar a fixação da bacia com o pé.",
    "normas": [
-    "ABNT NBR 15097-1"
-   ]
+    "ABNT NBR 15097-1",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D35",
@@ -1219,7 +1375,11 @@
    "erro_comum": "Confundir proteção temporária de obra com ausência de grelha.",
    "normas": [
     "ABNT NBR 8160"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (ralos e acabamentos)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D36",
@@ -1253,7 +1413,11 @@
    "erro_comum": "Testar com pouco volume de água.",
    "normas": [
     "ABNT NBR 8160"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação de ramais)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D37",
@@ -1286,8 +1450,13 @@
    "frase_laudo": "Constatado(a) [ausência/dano] de [metal] em [ambiente]. Recomenda-se [instalação/substituição].",
    "erro_comum": "Apontar como falta um item que o memorial não prevê.",
    "normas": [
-    "Memorial descritivo"
-   ]
+    "Memorial descritivo",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D38",
@@ -1322,8 +1491,13 @@
    "frase_laudo": "Constatado(a) [trinca/mancha/falta de vedação] na bancada de [ambiente]. Recomenda-se [reparo/substituição].",
    "erro_comum": "Não conferir a vedação atrás da cuba.",
    "normas": [
-    "Memorial descritivo"
-   ]
+    "Memorial descritivo",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto e vedação bancada/frontão); 3 anos (instalação)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D39",
@@ -1354,8 +1528,13 @@
    "frase_laudo": "Constatado(a) [ausência/folga/dano] de espelho em [n] ponto(s) de [ambiente]. Recomenda-se [instalação/fixação].",
    "erro_comum": "Pular os pontos escondidos atrás de portas abertas.",
    "normas": [
-    "ABNT NBR 5410"
-   ]
+    "ABNT NBR 5410",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": true,
+   "natureza": "A"
   },
   {
    "id": "D40",
@@ -1389,7 +1568,11 @@
    "normas": [
     "ABNT NBR 5410",
     "ABNT NBR 14136"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D41",
@@ -1423,7 +1606,11 @@
    "erro_comum": "Testar sem lâmpada e concluir que o circuito funciona.",
    "normas": [
     "ABNT NBR 5410"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D42",
@@ -1458,7 +1645,11 @@
    "erro_comum": "Não apertar o botão de teste do DR.",
    "normas": [
     "ABNT NBR 5410"
-   ]
+   ],
+   "criterio": "DR de alta sensibilidade (≤ 30 mA) nos circuitos de banheiro, cozinha, área de serviço e tomadas externas (NBR 5410, 5.1.3.2.2)",
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D43",
@@ -1492,7 +1683,11 @@
    "erro_comum": "Ligar todas as cargas de uma vez e não saber qual circuito falhou.",
    "normas": [
     "ABNT NBR 5410"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D44",
@@ -1524,7 +1719,11 @@
    "erro_comum": "Confundir o ponto previsto sem luminária (escopo do morador) com defeito.",
    "normas": [
     "ABNT NBR 5410"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D45",
@@ -1559,7 +1758,11 @@
    "normas": [
     "ABNT NBR 15575-3",
     "Projeto executivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "5 anos (impermeabilização: perda de estanqueidade)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
   },
   {
    "id": "D46",
@@ -1596,7 +1799,11 @@
    "normas": [
     "ABNT NBR 9575",
     "ABNT NBR 15575-3"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "5 anos (impermeabilização: perda de estanqueidade)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D47",
@@ -1629,7 +1836,11 @@
    "erro_comum": "Esquecer a vedação atrás da bacia.",
    "normas": [
     "ABNT NBR 13754"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (vedação bancada/frontão)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D48",
@@ -1661,7 +1872,11 @@
    "erro_comum": "Aceitar a declaração verbal no lugar do registro.",
    "normas": [
     "ABNT NBR 9574"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "D"
   },
   {
    "id": "D49",
@@ -1699,7 +1914,11 @@
    "erro_comum": "Apontar como defeito o que o memorial deixa para o morador.",
    "normas": [
     "Memorial descritivo (Lei 4.591/1964, art. 32)"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "N"
   },
   {
    "id": "D50",
@@ -1733,7 +1952,11 @@
    "erro_comum": "Medir sobre o contrapiso e comparar com medida de piso acabado.",
    "normas": [
     "Projeto aprovado e memorial descritivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "N"
   },
   {
    "id": "D51",
@@ -1766,7 +1989,11 @@
    "erro_comum": "Misturar limpeza com defeito no mesmo apontamento.",
    "normas": [
     "Memorial descritivo"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "A"
   },
   {
    "id": "D52",
@@ -1797,7 +2024,343 @@
    "normas": [
     "ABNT NBR 14037",
     "ABNT NBR 17170"
-   ]
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "D"
+  },
+  {
+   "id": "D53",
+   "sistema": "S1",
+   "itens_cl_ve_01": [],
+   "titulo": "Desnível abrupto sem sinalização",
+   "captura": [
+    "TEC",
+    "R360"
+   ],
+   "onde_olhar": [
+    "Transição entre ambientes e para a varanda",
+    "Soleira de box e de área de serviço",
+    "Rebaixo de porta de entrada"
+   ],
+   "conforme": "Desnível dentro do limite ou sinalizado por mudança de cor, testeira ou faixa.",
+   "nao_conforme": "Degrau abrupto acima do limite, sem sinalização visual.",
+   "gatilhos": {
+    "P1": "Degrau sem sinalização em rota de circulação.",
+    "P2": "Degrau sinalizado de forma insuficiente.",
+    "P3": null
+   },
+   "como_testar": [
+    "Medir a altura do degrau com régua e paquímetro",
+    "Verificar se há contraste de cor ou testeira"
+   ],
+   "instrumento": "Régua, paquímetro",
+   "frase_laudo": "Constatado desnível abrupto de [mm] em [local], sem sinalização visual. Recomenda-se sinalização ou correção do desnível.",
+   "erro_comum": "Tratar o degrau do box como defeito quando o projeto o prevê e ele está sinalizado.",
+   "normas": [
+    "ABNT NBR 15575-3"
+   ],
+   "criterio": "Desnível abrupto acima de 5 mm em área privativa exige sinalização visual (NBR 15575-3)",
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "A"
+  },
+  {
+   "id": "D54",
+   "sistema": "S1",
+   "itens_cl_ve_01": [
+    "PS-01"
+   ],
+   "titulo": "Contrapiso com depressão, quebra ou pulverulência",
+   "captura": [
+    "R360",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Ambientes entregues sem revestimento",
+    "Entorno de ralos e shafts",
+    "Encontro com paredes"
+   ],
+   "conforme": "Contrapiso plano, íntegro e sem desagregação superficial.",
+   "nao_conforme": "Depressão, quebra, trinca ou superfície que esfarela ao risco.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Contrapiso que esfarela ou soa oco em área extensa.",
+    "P3": "Depressão ou quebra pontual."
+   },
+   "como_testar": [
+    "Varredura visual com luz rasante",
+    "Riscar com prego e percutir os pontos suspeitos"
+   ],
+   "instrumento": "Régua de 2 m, prego de aço, martelo de borracha",
+   "frase_laudo": "Constatado(a) [depressão/quebra/pulverulência] no contrapiso de [ambiente], conforme croqui. Recomenda-se reparo antes da instalação do revestimento.",
+   "erro_comum": "Aceitar contrapiso fraco porque o comprador vai cobri-lo com piso.",
+   "normas": [
+    "ABNT NBR 17170 (Tabela 3)",
+    "ABNT NBR 15575-3"
+   ],
+   "criterio": null,
+   "garantia_17170": "3 anos (contrapiso: dessolidarização e pulverulência)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
+  },
+  {
+   "id": "D55",
+   "sistema": "S3",
+   "itens_cl_ve_01": [],
+   "titulo": "Porta corta-fogo sem fechamento automático ou com ferragem falha",
+   "captura": [
+    "TEC",
+    "R360"
+   ],
+   "onde_olhar": [
+    "Hall do andar e escada",
+    "Molas aéreas e dobradiças",
+    "Barra antipânico e placa de identificação"
+   ],
+   "conforme": "A porta fecha e trava sozinha a partir de qualquer abertura, sem calço.",
+   "nao_conforme": "Porta não fecha sozinha, fica entreaberta, raspa ou está calçada.",
+   "gatilhos": {
+    "P1": "Porta corta-fogo que não fecha sozinha ou está calçada.",
+    "P2": "Regulagem de mola ou dobradiça falha.",
+    "P3": "Dano de pintura ou acabamento."
+   },
+   "como_testar": [
+    "Abrir a 90° e soltar: a porta deve fechar e travar",
+    "Conferir placa de identificação e estado da folha"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado que a porta corta-fogo de [local] [não fecha automaticamente/apresenta falha de regulagem]. Recomenda-se regulagem ou substituição da ferragem.",
+   "erro_comum": "Vistoriar só a unidade e esquecer a porta corta-fogo do hall, que é área comum.",
+   "normas": [
+    "ABNT NBR 11742",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (molas, dobradiças, barras); 3 anos (folha e marcos)",
+   "falha_aparente_17170": true,
+   "natureza": "F"
+  },
+  {
+   "id": "D56",
+   "sistema": "S4",
+   "itens_cl_ve_01": [],
+   "titulo": "Ponto de gás sem registro, sem vedação ou em ambiente sem ventilação",
+   "captura": [
+    "TEC",
+    "R360",
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Ponto do fogão e do aquecedor",
+    "Registro de corte e abrigo do medidor",
+    "Ventilação permanente do ambiente"
+   ],
+   "conforme": "Registro acessível, tampão vedado e ventilação permanente.",
+   "nao_conforme": "Sem registro ou tampão, cheiro de gás ou ventilação ausente.",
+   "gatilhos": {
+    "P1": "Cheiro de gás, ponto aberto ou aparelho a gás em ambiente sem ventilação.",
+    "P2": "Registro inacessível ou sem identificação.",
+    "P3": "Acabamento do abrigo danificado."
+   },
+   "como_testar": [
+    "Conferir registro, tampão e ventilação",
+    "Espuma de sabão nas conexões aparentes (ficha D61 para o laudo da rede)"
+   ],
+   "instrumento": "Detector de gás portátil, espuma de sabão",
+   "frase_laudo": "Constatado(a) [falta de registro/falta de vedação/ventilação inadequada] no ponto de gás de [ambiente]. Recomenda-se correção antes da ligação do gás.",
+   "erro_comum": "Testar a rede com chama ou ligar aparelho a gás sem conferir a ventilação.",
+   "normas": [
+    "ABNT NBR 15526",
+    "ABNT NBR 13103"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto aparente); 3 anos (produto não acessível e instalação); 5 anos (prumadas)",
+   "falha_aparente_17170": false,
+   "natureza": "A"
+  },
+  {
+   "id": "D57",
+   "sistema": "S5",
+   "itens_cl_ve_01": [],
+   "titulo": "Infraestrutura de ar-condicionado ausente ou com dreno sem caimento",
+   "captura": [
+    "R360",
+    "TEC",
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Ponto da evaporadora e da condensadora",
+    "Saída do dreno",
+    "Ponto elétrico dedicado"
+   ],
+   "conforme": "Infraestrutura conforme o memorial: tubulação, dreno com caimento e ponto elétrico.",
+   "nao_conforme": "Infraestrutura ausente, dreno sem caimento ou sem destino, ponto elétrico faltando.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Infraestrutura prevista no memorial ausente ou incompleta.",
+    "P3": "Acabamento ou tampa faltando."
+   },
+   "como_testar": [
+    "Conferir os pontos contra o memorial",
+    "Despejar água no dreno e verificar o escoamento"
+   ],
+   "instrumento": "Memorial descritivo, garrafa com água",
+   "frase_laudo": "Constatado(a) [ausência/falha] na infraestrutura de ar-condicionado de [ambiente]. Recomenda-se adequação ao memorial.",
+   "erro_comum": "Não testar o dreno, que só dá problema quando o aparelho já está instalado.",
+   "normas": [
+    "Memorial descritivo",
+    "ABNT NBR 16401-1"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação da infraestrutura)",
+   "falha_aparente_17170": false,
+   "natureza": "N"
+  },
+  {
+   "id": "D58",
+   "sistema": "S5",
+   "itens_cl_ve_01": [],
+   "titulo": "Interfone, telefonia ou antena sem funcionamento",
+   "captura": [
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Interfone da unidade",
+    "Tomadas de telefone, dados e TV",
+    "Quadro de telecom"
+   ],
+   "conforme": "Interfone chama e fala com a portaria; pontos de telecom identificados.",
+   "nao_conforme": "Interfone mudo, sem chamada ou pontos de telecom sem sinal ou sem cabo-guia.",
+   "gatilhos": {
+    "P1": null,
+    "P2": "Interfone sem funcionamento.",
+    "P3": "Ponto de telecom sem identificação."
+   },
+   "como_testar": [
+    "Chamar a portaria pelo interfone",
+    "Conferir a presença de cabo-guia nos pontos de telecom"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatado que [interfone/ponto de telecom] de [ambiente] [não funciona/está incompleto]. Recomenda-se correção.",
+   "erro_comum": "Deixar o interfone para depois da mudança, quando a falha vira discussão.",
+   "normas": [
+    "ABNT NBR 17170 (Tabela 2)",
+    "Memorial descritivo"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (equipamentos); 3 anos (infraestrutura)",
+   "falha_aparente_17170": false,
+   "natureza": "F"
+  },
+  {
+   "id": "D59",
+   "sistema": "S6",
+   "itens_cl_ve_01": [],
+   "titulo": "Piso de área molhada sem resistência ao escorregamento comprovada",
+   "captura": [
+    "DOC",
+    "TEC"
+   ],
+   "onde_olhar": [
+    "Box",
+    "Varanda descoberta",
+    "Área de serviço"
+   ],
+   "conforme": "Ficha técnica do piso comprova atrito adequado ao uso molhado.",
+   "nao_conforme": "Piso polido ou sem comprovação de atrito em área molhada.",
+   "gatilhos": {
+    "P1": "Piso escorregadio dentro do box.",
+    "P2": "Falta a comprovação do atrito.",
+    "P3": null
+   },
+   "como_testar": [
+    "Pedir a ficha técnica do piso e conferir o coeficiente de atrito",
+    "Molhar e verificar a aderência com o calçado"
+   ],
+   "instrumento": "Ficha técnica do revestimento",
+   "frase_laudo": "Não comprovada a resistência ao escorregamento do piso de [ambiente]. Recomenda-se apresentar a ficha técnica ou tratar a superfície.",
+   "erro_comum": "Julgar o atrito pelo toque da mão seca.",
+   "normas": [
+    "ABNT NBR 15575-3",
+    "ABNT NBR 13818 (Anexo N)"
+   ],
+   "criterio": "Coeficiente de atrito dinâmico ≥ 0,4 em área molhada (NBR 13818, Anexo N, via NBR 15575-3)",
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "D"
+  },
+  {
+   "id": "D60",
+   "sistema": "S7",
+   "itens_cl_ve_01": [],
+   "titulo": "Sinalização de emergência ou de acessibilidade danificada ou ausente",
+   "captura": [
+    "R360"
+   ],
+   "onde_olhar": [
+    "Placas de rota de fuga",
+    "Extintores e hidrantes do andar",
+    "Sinalização tátil e visual de acessibilidade"
+   ],
+   "conforme": "Sinalização íntegra, visível e conforme o projeto aprovado.",
+   "nao_conforme": "Placa ausente, quebrada, manchada ou encoberta.",
+   "gatilhos": {
+    "P1": "Rota de fuga sem sinalização.",
+    "P2": "Placa danificada ou encoberta.",
+    "P3": "Mancha ou risco."
+   },
+   "como_testar": [
+    "Varredura visual do hall, da escada e do trajeto até a unidade"
+   ],
+   "instrumento": "—",
+   "frase_laudo": "Constatada sinalização de [emergência/acessibilidade] [ausente/danificada] em [local]. Recomenda-se reposição.",
+   "erro_comum": "Não registrar a área comum por ser responsabilidade do condomínio: na entrega, ainda é da construtora.",
+   "normas": [
+    "ABNT NBR 13434-2",
+    "ABNT NBR 9050",
+    "ABNT NBR 17170 (Tabela 3)"
+   ],
+   "criterio": null,
+   "garantia_17170": "1 ano (produto); 3 anos (instalação)",
+   "falha_aparente_17170": true,
+   "natureza": "A"
+  },
+  {
+   "id": "D61",
+   "sistema": "S7",
+   "itens_cl_ve_01": [],
+   "titulo": "Laudo de estanqueidade do gás ou documentos de instalações não apresentados",
+   "captura": [
+    "DOC"
+   ],
+   "onde_olhar": [
+    "Laudo de estanqueidade da rede de gás",
+    "Projetos as built de instalações",
+    "Certificados de equipamentos"
+   ],
+   "conforme": "Documentos apresentados e coerentes com a unidade.",
+   "nao_conforme": "Documento ausente, sem responsável técnico ou de outra unidade.",
+   "gatilhos": {
+    "P1": "Rede de gás sem laudo de estanqueidade.",
+    "P2": "As built ou certificado ausente.",
+    "P3": null
+   },
+   "como_testar": [
+    "Solicitar os documentos e conferir unidade, data e responsável técnico"
+   ],
+   "instrumento": "Lista de documentos",
+   "frase_laudo": "Não foi apresentado [documento] referente a [sistema]. Recomenda-se solicitar à construtora.",
+   "erro_comum": "Aceitar laudo genérico do empreendimento sem referência à prumada da unidade.",
+   "normas": [
+    "ABNT NBR 15526",
+    "ABNT NBR 14037"
+   ],
+   "criterio": null,
+   "garantia_17170": null,
+   "falha_aparente_17170": false,
+   "natureza": "D"
   }
  ]
 }
